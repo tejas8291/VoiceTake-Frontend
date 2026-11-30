@@ -142,3 +142,8 @@ The Studio reports Saved on this browser only after the current project snapshot
 ## Project and voice library presentation
 
 Projects lists the actual browser-saved projects, script-line counts and take counts. New project opens the existing name form; Continue editing opens the selected saved draft. Voice Library artwork uses original frequency-bar illustrations. Bars animate on actual preview playback and stop on pause, buffering or end; they are activity indicators, not measured audio waveforms. Compact Studio voice selection stays compact.
+
+
+### Long stories
+
+Scripts support up to 200 lines and 20,000 Unicode code points (500 per line). The Studio shows 20-line editing sections while generation and WAV/MP3/SRT export include the whole story. Individual line previews and retakes retain global line indexes. Drafts remain browser-local. Generation is bounded and sequential; restarting the backend does not automatically resume an interrupted job. See [long-script behavior](docs/long-scripts.md).

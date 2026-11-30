@@ -1015,3 +1015,8 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
  .workspace-banner .project-heading h1 { font-size: 1.7rem; }
  .help-shortcuts a { flex: 1 1 220px; justify-content: space-between; }
 }
+
+.script-section-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.script-section-nav label { display: grid; gap: .3rem; font-size: .8rem; min-width: 0; }
+.script-section-nav select { max-width: 100%; }
+.script-section-nav > span { flex: 1 1 180px; font-size: .78rem; color: var(--muted); line-height: 1.6; }
