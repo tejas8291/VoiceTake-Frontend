@@ -290,8 +290,9 @@ function Studio() {
         {path === '/projects' && <ProjectLibrary projects={projects.items} disabled={Boolean(busy)}
           onOpen={openProject} onCreate={createProject} />}
         {(path === '/studio' || path === '/voices') && (
-          <div className="page-heading">
+          <div className={`page-heading workspace-banner ${path === '/studio' ? 'studio-banner' : 'voices-banner'}`}>
             <div>
+              <span className="workspace-eyebrow">{path === '/studio' ? 'YOUR RECORDING DESK' : 'FIND YOUR NARRATOR'}</span>
               {path === '/studio' ? <div className="project-heading">
                 {renaming ? <input autoFocus aria-label="Current project name" defaultValue={project.name}
                   maxLength={80} disabled={Boolean(busy)} onBlur={event => {
