@@ -961,3 +961,27 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .voice-gallery .voice-art { grid-column: 1 / -1; }
 .voice-gallery .voice-option { padding: .8rem .65rem; min-height: 82px; align-self: stretch; }
 .voice-gallery .voice-play { align-self: center; margin: .4rem; }
+
+/* Approved creative Home: scoped to Home, with live copy and original CSS artwork. */
+.home-creative-hero { background: linear-gradient(115deg, #102f25, #264d39); }
+.home-creative-hero .home-hero-inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; min-height: 470px; padding-block: 3rem; }
+.home-creative-hero .home-hero-copy { width: 100%; position: relative; z-index: 1; }
+.home-creative-hero h1 { max-width: 15ch; font-size: clamp(2.3rem, 4.2vw, 3.8rem); line-height: 1.12; margin-top: 1rem; }
+.home-creative-hero .home-hero-copy > p { max-width: 43ch; line-height: 1.7; font-size: 1rem; }
+.home-eyebrow { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: #c8d9bd; }
+.home-creative-art { position: relative; min-width: 0; height: 350px; display: grid; place-items: center; background: radial-gradient(ellipse, #a1bf7a33, transparent 68%); }
+.home-feature-microphone { width: 106px; height: 144px; color: #e4dfbe; transform: rotate(-12deg); }
+.home-orbit { position: absolute; width: 85%; height: 80%; border: 1px solid #c7d8aa40; border-radius: 50%; animation: home-orbit-breathe 8s ease-in-out infinite alternate; }
+.home-orbit-two { width: 65%; height: 95%; transform: rotate(35deg); border-color: #d7bd7740; animation-delay: -4s; }
+.home-story-note { position: absolute; bottom: 55px; right: 0; background: #f1ead5; color: #294737; padding: .85rem 1rem; border-radius: .65rem; transform: rotate(5deg); font-size: .85rem; line-height: 1.5; box-shadow: 0 12px 32px #071e2430; }
+.home-art-caption { position: absolute; bottom: 0; font-size: .7rem; color: #d4dfcf; text-align: center; }
+.home-creative-hero .home-ambient-waves { left: 40%; width: 55%; opacity: .6; }
+@keyframes home-orbit-breathe { from { opacity: .4; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .home-creative-hero .home-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 2rem; }
+  .home-creative-hero h1 { max-width: 16ch; font-size: clamp(2.1rem, 8vw, 3rem); }
+  .home-creative-art { height: 250px; width: min(100%, 420px); margin-inline: auto; }
+  .home-story-note { right: .5rem; bottom: 40px; }
+  .home-creative-hero .home-ambient-waves { left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .home-orbit { animation: none; } }
