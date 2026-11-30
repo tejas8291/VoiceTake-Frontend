@@ -81,6 +81,8 @@ function Studio() {
     if (segmentPreview) URL.revokeObjectURL(segmentPreview.url)
   }, [segmentPreview])
   const [activeLine, setActiveLine] = useState(0)
+  const [scriptPage, setScriptPage] = useState(0)
+  useEffect(() => { if (activeLine >= 0) setScriptPage(Math.floor(activeLine / 20)) }, [activeLine])
   useEffect(() => setActiveLine(0), [project.id])
   const scriptPreset = project.deliveryPreset ?? 'auto'
   const setScriptPreset = (deliveryPreset: Scene['style']) => updateProject({ deliveryPreset })
@@ -390,8 +392,17 @@ function Studio() {
                 <button type="submit" disabled={Boolean(busy) || importIssues.length > 0}>Use this script</button>
               </form>
             )}
+            {scenes.length > 20 && <nav className="script-section-nav" aria-label="Script sections">
+              <label>Story section <select aria-label="Story section" value={Math.min(scriptPage, Math.ceil(scenes.length / 20) - 1)}
+                onChange={event => { const page = Number(event.target.value); setScriptPage(page); setActiveLine(page * 20) }}>
+                {Array.from({ length: Math.ceil(scenes.length / 20) }, (_, page) => <option key={page} value={page}>
+                  Section {page + 1} · Lines {page * 20 + 1}–{Math.min((page + 1) * 20, scenes.length)}
+                </option>)}
+              </select></label>
+              <span>All {scenes.length} lines stay in order. Generate narration exports the whole story.</span>
+            </nav>}
             <div className="script-lines" key={project.id}>
-            {scenes.map((scene, index) => (
+            {scenes.map((scene, index) => (scenes.length <= 20 || Math.floor(index / 20) === Math.min(scriptPage, Math.ceil(scenes.length / 20) - 1)) && (
               <details className="script-line" key={index} open={activeLine === index}>
                 <summary onClick={event => {
                   event.preventDefault()

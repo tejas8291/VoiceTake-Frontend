@@ -1,7 +1,7 @@
 import { voiceName } from './api'
 import type { Scene, Speaker, Speed } from './api'
 
-export const scriptLimits = { characters: 1600, lines: 24, lineCharacters: 500 } as const
+export const scriptLimits = { characters: 20000, lines: 200, lineCharacters: 500 } as const
 // Match Python's Unicode code-point counts rather than UTF-16 code units.
 export const characterCount = (text: string) => Array.from(text).length
 
