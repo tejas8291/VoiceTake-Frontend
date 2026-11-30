@@ -926,3 +926,38 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .draft-save-error p { flex: 1 1 230px; margin: 0; overflow-wrap: anywhere; }
 .draft-save-error button { flex: none; }
 @media (prefers-reduced-motion: reduce) { .draft-save-status[data-save-state="saving"] svg { animation: none; } }
+
+/* Live libraries retain real project data and use original audio activity artwork. */
+.workspace-banner { position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.4rem, 4vw, 2.5rem); min-height: 190px; border-radius: 1rem; background: linear-gradient(115deg,#173d2e,#365b42); color: #f6f1df; align-items: center; }
+.workspace-banner::after { content: ''; position: absolute; pointer-events: none; z-index: -1; right: -6%; bottom: -125px; width: 60%; height: 210px; border: 1px solid #d2bf825e; border-radius: 50%; transform: rotate(-14deg); }
+.workspace-banner h1 { color: #f6f1df; }
+.workspace-banner p { color: #d6e0ce; max-width: 36rem; }
+.workspace-eyebrow { display: block; font-size: .68rem; letter-spacing: .16em; color: #c0d4b5; margin-bottom: .65rem; }
+.workspace-banner .primary { background: #f3edd5; color: #244333; border-color: #f3edd5; flex: none; }
+.project-list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin: 1.8rem 0 .85rem; }
+.project-list-heading h2 { font-size: 1.15rem; margin: 0; }
+.project-list-heading span { font-size: .8rem; color: var(--muted); }
+.project-list .project-card { align-items: center; gap: 1rem; padding: 1.1rem .15rem; }
+.project-cover { display: grid; align-content: space-between; flex: none; width: 64px; height: 76px; padding: 12px; background: linear-gradient(145deg,#527659,#173c30); color: #dce8cf; border-radius: .7rem; }
+.project-cover-lines { display: grid; gap: 4px; }
+.project-cover-lines i { display: block; height: 2px; background: #bed3ad77; border-radius: 2px; }
+.project-cover-lines i:last-child { width: 65%; }
+.project-empty { padding: 2rem 0; color: var(--muted); }
+.voice-gallery .voice-cards { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.voice-gallery .voice-card { flex-wrap: wrap; overflow: hidden; align-content: start; }
+.voice-gallery .voice-art { position: relative; flex: 0 0 100%; height: 150px; overflow: hidden; padding: 15px; display: grid; grid-template-rows: auto 1fr auto; background: linear-gradient(130deg,#284e3d,#14322b); color: #e4e6ca; }
+.voice-gallery .voice-art[data-tone="amber"] { background: linear-gradient(130deg,#785f42,#3d392d); color: #e6cd91; }
+.voice-gallery .voice-art[data-tone="slate"] { background: linear-gradient(130deg,#607b77,#253e43); color: #c7ddd0; }
+.voice-art-label { font-size: .75rem; letter-spacing: .04em; }
+.voice-art-caption { font-size: .65rem; opacity: .85; }
+.voice-art-bars { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 10px 0; min-height: 0; }
+.voice-art-bars i { width: 4px; border-radius: 4px; background: currentColor; opacity: .65; transform: scaleY(.55); }
+.voice-art[data-playing="true"] .voice-art-bars i { animation: voice-art-speak .65s ease-in-out infinite alternate; }
+@keyframes voice-art-speak { from { transform: scaleY(.35); opacity: .55; } to { transform: scaleY(1); opacity: .95; } }
+@media (max-width: 900px) { .voice-gallery .voice-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .workspace-banner { flex-direction: column; align-items: flex-start; gap: 1rem; min-height: 210px; } .voice-gallery .voice-cards { grid-template-columns: 1fr; } .project-list .project-card > button { margin-left: 0; width: 100%; } .project-list .project-card > div { flex-basis: calc(100% - 5rem); } }
+@media (prefers-reduced-motion: reduce) { .voice-art[data-playing="true"] .voice-art-bars i { animation: none; transform: scaleY(.7); } }
+.voice-gallery .voice-card { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+.voice-gallery .voice-art { grid-column: 1 / -1; }
+.voice-gallery .voice-option { padding: .8rem .65rem; min-height: 82px; align-self: stretch; }
+.voice-gallery .voice-play { align-self: center; margin: .4rem; }

@@ -41,6 +41,7 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
   const [activeSearch, setActiveSearch] = useState('')
   const [previewId, setPreviewId] = useState<string>()
   const [previewError, setPreviewError] = useState('')
+  const [previewPlaying, setPreviewPlaying] = useState(false)
   const player = useRef<HTMLAudioElement>(null)
   const previewRequest = useRef(0)
   const [loading, setLoading] = useState(false)
@@ -96,6 +97,7 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
     previewRequest.current += 1
     player.current?.pause()
     setPreviewId(undefined)
+    setPreviewPlaying(false)
   }
 
   async function togglePreview(voice: Voice, compare = false) {
@@ -111,6 +113,7 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
     audio.src = engine === 'demo'
       ? `${voice.preview_url}?language=${compare ? 'hi' : resolvedLanguage}`
       : voice.preview_url
+    setPreviewPlaying(false)
     setPreviewId(key)
     try {
       await audio.play()
@@ -147,7 +150,7 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
   }
 
   return (
-    <section className="voice-picker" aria-labelledby="voice-picker-title">
+    <section className={compact ? 'voice-picker' : 'voice-picker voice-gallery'} aria-labelledby="voice-picker-title">
       <div className="section-title">
         <span className="icon-tile"><AudioLines size={19} aria-hidden="true" /></span>
         <div>
@@ -267,6 +270,13 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
           const descriptionId = `voice-details-${voice.id}`
           return (
             <div key={voice.id} className={isSelected ? 'voice-card is-selected' : 'voice-card'}>
+              {!compact && <div className="voice-art" data-tone={voice.id === 'hindi-natural-male-psi' ? 'amber' : voice.id === 'hindi-natural-female' ? 'slate' : 'forest'}
+                data-playing={previewPlaying && (previewId === voice.id || previewId === 'comparison-' + voice.id)} aria-hidden="true">
+                <span className="voice-art-label">{voiceName(voice).split(' · ')[0]}</span>
+                <div className="voice-art-bars">{Array.from({ length: 25 }, (_, index) => <i key={index}
+                  style={{ height: `${18 + Math.round(Math.abs(Math.sin(index * 1.3)) * 64)}%`, animationDelay: `${-index * .09}s` }} />)}</div>
+                <span className="voice-art-caption">{previewPlaying && (previewId === voice.id || previewId === 'comparison-' + voice.id) ? 'Playing preview' : 'Explore this voice'}</span>
+              </div>}
               <label className="voice-option">
                 <input type="radio" name="narrator-voice" value={voice.id} checked={isSelected}
                   onChange={() => onSelect(voice)} disabled={disabled || !supported}
@@ -288,8 +298,11 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
           )
         })}
       </div>
-      <audio ref={player} hidden preload="none" onEnded={() => setPreviewId(undefined)}
+      <audio ref={player} hidden preload="none" onPlaying={() => setPreviewPlaying(true)}
+        onWaiting={() => setPreviewPlaying(false)} onPause={() => setPreviewPlaying(false)}
+        onEnded={() => { setPreviewId(undefined); setPreviewPlaying(false) }}
         onError={() => {
+          setPreviewPlaying(false)
           if (previewId) {
             setPreviewError("This preview is unavailable. Try it again.")
             setPreviewId(undefined)
