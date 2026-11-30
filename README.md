@@ -138,3 +138,7 @@ The player shows loading feedback from native media events. If a take cannot loa
 ## Draft save feedback
 
 The Studio reports Saved on this browser only after the current project snapshot is written successfully to LocalStorage. Saving is immediate after edits, without a debounce or artificial loading delay. A failed write keeps the draft in the editor, shows a warning and provides Retry save. Copy the script before leaving if saving remains unavailable. This is local browser persistence, not cloud sync; clearing browser data removes saved drafts.
+
+## Project and voice library presentation
+
+Projects lists the actual browser-saved projects, script-line counts and take counts. New project opens the existing name form; Continue editing opens the selected saved draft. Voice Library artwork uses original frequency-bar illustrations. Bars animate on actual preview playback and stop on pause, buffering or end; they are activity indicators, not measured audio waveforms. Compact Studio voice selection stays compact.

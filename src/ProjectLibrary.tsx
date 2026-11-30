@@ -17,8 +17,8 @@ export function ProjectLibrary({ projects, disabled, onOpen, onCreate }: Props) 
   const [creating, setCreating] = useState(false)
   return (
     <>
-      <div className="page-heading">
-        <div><h1 id="page-title" tabIndex={-1}>Projects</h1><p>Pick up a draft or start a new voiceover.</p></div>
+      <div className="page-heading workspace-banner">
+        <div><span className="workspace-eyebrow">YOUR STORY SHELF</span><h1 id="page-title" tabIndex={-1}>Projects</h1><p>Your scripts, narrators and takes. Ready for the next chapter.</p></div>
         <button className="primary" type="button" disabled={disabled} aria-expanded={creating}
           aria-controls="new-project-form" onClick={() => setCreating(value => !value)}>
           <Plus size={17} aria-hidden="true" /> New project
@@ -37,15 +37,18 @@ export function ProjectLibrary({ projects, disabled, onOpen, onCreate }: Props) 
         <button className="primary" disabled={disabled}>Create project</button>
         <button type="button" onClick={() => setCreating(false)}>Cancel</button>
       </form>}
+      <div className="project-list-heading"><h2>Your projects</h2><span>{projects.length} {projects.length === 1 ? 'project' : 'projects'} saved on this browser</span></div>
+      {!projects.length && <p className="project-empty">Your next story starts here. Choose New project to begin.</p>}
       <ul className="project-list">
         {[...projects].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt)).map(project => (
           <li className="panel project-card" key={project.id}>
-            <span className="icon-tile"><FileText size={19} aria-hidden="true" /></span>
+            <span className="project-cover" aria-hidden="true"><FileText size={21} />
+              <span className="project-cover-lines"><i /><i /><i /></span></span>
             <div>
               <h2>{project.name}</h2>
               <p>{project.language === 'auto' ? 'Automatic language' : languageNames[project.language]} · {project.takeIds.length
                 ? `${project.takeIds.length} saved ${project.takeIds.length === 1 ? 'take' : 'takes'}` : '0 saved takes'}</p>
-              <small>Updated {dateFormat.format(new Date(project.updatedAt))}</small>
+              <small>{project.scenes.filter(scene => scene.text.trim()).length} script lines · Updated {dateFormat.format(new Date(project.updatedAt))}</small>
             </div>
             <button aria-label={`Continue editing ${project.name}`} type="button" disabled={disabled} onClick={() => onOpen(project.id)}>
               Continue editing <ArrowRight size={16} aria-hidden="true" />
