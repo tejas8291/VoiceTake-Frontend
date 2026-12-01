@@ -21,15 +21,16 @@ export type Scene = {
 }
 export type Take = {
   id: string
-  status: 'queued' | 'running' | 'ready' | 'failed'
+  status: 'queued' | 'running' | 'ready' | 'failed' | 'interrupted'
   scenes: Scene[]
   language?: Language
   voice_name?: string
   segment_gap_ms?: number | null
   duration?: number
   error?: string
+  can_resume?: boolean
   progress?: {
-    stage: 'queued' | 'generating' | 'assembling' | 'complete' | 'failed'
+    stage: 'queued' | 'generating' | 'assembling' | 'complete' | 'failed' | 'interrupted'
     completed: number
     total: number
     current_line: number | null
@@ -71,7 +72,7 @@ export async function waitForTake(initial: Take, onProgress?: (take: Take) => vo
     take = await api<Take>('/takes/' + take.id)
     onProgress?.(take)
   }
-  if (take.status === 'failed') throw new Error(take.error || 'Generation failed.')
+  if (take.status === 'failed' || take.status === 'interrupted') throw new Error(take.error || 'Generation failed.')
   return take
 }
 

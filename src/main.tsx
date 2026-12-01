@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ClipboardPaste, Download, FileText, Pencil,
   Plus, Play, RotateCcw, Trash2, Check, LoaderCircle, AlertCircle } from 'lucide-react'
@@ -9,6 +9,7 @@ import { ProjectLibrary } from './ProjectLibrary'
 import { loadProjects, newProject } from './projects'
 import type { Project } from './projects'
 import { useDraftSave } from './useDraftSave'
+import { useGenerationJob } from './useGenerationJob'
 import { VoiceProfile } from './VoiceProfile'
 import { characterCount, scriptIssues, scriptLimits, speakerOptions, splitStory } from './storySegments'
 import { VoicePicker } from './VoicePicker'
@@ -17,7 +18,8 @@ import { PronunciationEditor } from './PronunciationEditor'
 import { StudioPlayer } from './StudioPlayer'
 import { RenderActivity } from './RenderActivity'
 import { GenerationProgress } from './GenerationProgress'
-import { api, asset, detectLanguage, json, styles, voiceName, waitForTake } from './api'
+import { GenerationRecovery } from './GenerationRecovery'
+import { api, asset, detectLanguage, json, styles, voiceName } from './api'
 import type { Pronunciations, Scene, Speed, Speaker, StudioStatus, Take, Voice } from './api'
 import './styles.css'
 
@@ -67,10 +69,21 @@ function Studio() {
   const previous = compareId ? takeCache[compareId] : undefined
   const draftSave = useDraftSave(projects)
   const storageError = draftSave.error
-  const [busy, setBusy] = useState('')
+  const { job: generationProgress, setJob: setGenerationProgress, connectionError } = useGenerationJob(project.id, (job, projectId) => {
+    setTakeCache(current => current[job.id] ? current : { ...current, [job.id]: job })
+    setProjects(current => {
+      const draft = current.items.find(item => item.id === projectId)
+      if (!draft || draft.takeIds.includes(job.id)) return current
+      return { ...current, items: current.items.map(item => item.id === projectId
+        ? { ...item, takeIds: [...item.takeIds, job.id] } : item) }
+    })
+  })
+  const [actionBusy, setBusy] = useState('')
+  const submitting = useRef(false)
+  const jobRunning = generationProgress?.status === 'queued' || generationProgress?.status === 'running'
+  const busy = actionBusy || (jobRunning ? generationProgress?.progress?.operation === 'retake' ? 'Rendering line' : 'Rendering narration' : '')
   const renderingNarration = busy === 'Rendering narration'
   const renderingTake = renderingNarration || busy === 'Rendering line'
-  const [generationProgress, setGenerationProgress] = useState<Take>()
   const [error, setError] = useState('')
   const [renaming, setRenaming] = useState(false)
   const [voiceTab, setVoiceTab] = useState<'browse' | 'mine'>('browse')
@@ -189,6 +202,8 @@ function Studio() {
   }, [project.id, takeId, compareId])
 
   async function perform(label: string, action: () => Promise<void>) {
+    if (submitting.current) return
+    submitting.current = true
     setBusy(label)
     setError('')
     try {
@@ -196,6 +211,7 @@ function Studio() {
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Something went wrong.')
     } finally {
+      submitting.current = false
       setBusy('')
     }
   }
@@ -222,18 +238,25 @@ function Studio() {
     const line = index === undefined ? undefined : scenes[index]
     const isRetake = index !== undefined && Boolean(take)
     void perform(isRetake ? 'Rendering line' : 'Rendering narration', async () => {
-      setGenerationProgress(undefined)
-      try {
-        const initial = isRetake
-          ? await api<Take>(`/takes/${take?.id}/retakes`, json('POST', {
-            index, scene: line, keep_timing: keepTiming,
-          }))
-          : await api<Take>('/takes', json('POST', { scenes, voice_id: narratorVoice?.id, language, project_id: project.id, segment_gap_ms: segmentGapMs }))
-        const result = await waitForTake(initial, setGenerationProgress)
-        setTakeCache(current => ({ ...current, [result.id]: result }))
-        updateProject({ takeIds: [...project.takeIds, result.id] })
-        setViewTakeId(undefined)
-      } finally { setGenerationProgress(undefined) }
+      const initial = isRetake
+        ? await api<Take>(`/takes/${take?.id}/retakes`, json('POST', {
+          index, scene: line, keep_timing: keepTiming,
+        }))
+        : await api<Take>('/takes', json('POST', { scenes, voice_id: narratorVoice?.id, language,
+          project_id: project.id, segment_gap_ms: segmentGapMs, request_id: crypto.randomUUID() }))
+      setGenerationProgress(initial.status === 'ready' ? undefined : initial)
+      setViewTakeId(undefined)
+    })
+  }
+
+  function resumeGeneration() {
+    if (!generationProgress) return
+    void perform('Reconnecting generation', async () => {
+      const resumed = await api<Take>(`/takes/${generationProgress.id}/resume`, json('POST', {
+        scenes, voice_id: narratorVoice?.id, language, project_id: project.id, segment_gap_ms: segmentGapMs,
+      }))
+      setGenerationProgress(resumed.status === 'ready' ? undefined : resumed)
+      setViewTakeId(undefined)
     })
   }
 
@@ -363,6 +386,9 @@ function Studio() {
             </span>
             <a href="/projects" onClick={event => navigate('/projects', event)}>All projects</a>
           </div>
+          {connectionError && <p className="notice" role="status">Connection lost. Reconnecting to your saved job automatically; completed audio stays on the server.</p>}
+          {generationProgress && ['failed', 'interrupted'].includes(generationProgress.status) &&
+            <GenerationRecovery take={generationProgress} disabled={Boolean(busy) || invalid} onResume={resumeGeneration} />}
           <div className="layout">
           <section className="panel editor" aria-labelledby="script">
             <div className="script-editor-header">
