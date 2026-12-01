@@ -1024,3 +1024,16 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .generation-recovery { padding: 1rem 1.25rem; margin-bottom: 1rem; border: 1px solid #cfb979; background: #fcf8eb; border-radius: .85rem; }
 .generation-recovery h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
 .generation-recovery p { line-height: 1.65; overflow-wrap: anywhere; }
+
+/* Pronunciation suggestions invite review without blocking the narration workflow. */
+.pronunciation-count { display: inline-block; margin-left: .5rem; padding: .15rem .4rem; border-radius: 1rem; background: #eef2e8; color: #335540; font-size: .7rem; font-weight: 600; }
+.pronunciation-review { margin: .8rem 0; padding: .7rem; border: 1px solid var(--border); border-radius: .6rem; background: #fafbf7; }
+.pronunciation-review > summary { cursor: pointer; font-size: .85rem; font-weight: 650; line-height: 1.6; }
+.pronunciation-review ul { list-style: none; margin: 0; padding: 0; }
+.pronunciation-review li { display: grid; gap: .3rem; padding: .8rem 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.pronunciation-review li .help { margin: 0; }
+.pronunciation-review li small { color: #335540; }
+.pronunciation-review li button { justify-self: start; }
+.pronunciation-preview-mode { font-size: .8rem; margin-block: .75rem; }
+.pronunciation-preview-mode { display: flex; align-items: center; gap: .5rem; }
+.pronunciation-preview-mode input[type="checkbox"] { width: auto; flex: none; margin: 0; }

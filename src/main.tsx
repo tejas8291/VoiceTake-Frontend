@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ClipboardPaste, Download, FileText, Pencil,
   Plus, Play, RotateCcw, Trash2, Check, LoaderCircle, AlertCircle } from 'lucide-react'
@@ -15,6 +15,7 @@ import { characterCount, scriptIssues, scriptLimits, speakerOptions, splitStory 
 import { VoicePicker } from './VoicePicker'
 import { PauseField } from './PauseField'
 import { PronunciationEditor } from './PronunciationEditor'
+import { findPronunciationRisks } from './pronunciationRisks'
 import { StudioPlayer } from './StudioPlayer'
 import { RenderActivity } from './RenderActivity'
 import { GenerationProgress } from './GenerationProgress'
@@ -106,6 +107,7 @@ function Studio() {
   const importedScenes = splitStory(pastedScript, scriptSpeed)
   const importIssues = scriptIssues(importedScenes)
   const importCharacters = importedScenes.reduce((sum, scene) => sum + characterCount(scene.text.trim()), 0)
+  const pronunciationRisks = useMemo(() => findPronunciationRisks(scenes, language), [scenes, language])
   const script = scenes.map(scene => scene.text).join(' ')
   const detectedLanguage = detectLanguage(script)
   const resolvedLanguage = language === 'auto' ? detectedLanguage : language
@@ -588,7 +590,7 @@ function Studio() {
             {take && !gapMatches && <p className="help">Generate a new take to apply a different gap between segments.</p>}
             </details>
             <details className="panel pronunciation-panel">
-              <summary id="pronunciation">Pronunciations</summary>
+              <summary id="pronunciation">Pronunciations{pronunciationRisks.length > 0 && <span className="pronunciation-count">{pronunciationRisks.length} suggestions</span>}</summary>
               <p>Project entries take priority over the dictionary shared across episodes.</p>
               <label>Dictionary
                 <select aria-label="Pronunciation dictionary" value={sharedDictionary ? 'shared' : 'project'}
@@ -600,7 +602,7 @@ function Studio() {
                   <option value="shared">All projects</option>
                 </select>
               </label>
-              <PronunciationEditor key={dictionaryUrl} aliases={aliases} disabled={Boolean(busy)}
+              <PronunciationEditor key={dictionaryUrl} aliases={aliases} scenes={scenes} risks={pronunciationRisks} disabled={Boolean(busy)}
                 localPreview={status?.provider === 'demo'} scene={scenes[activeLine]}
                 language={language} voiceId={narratorVoice?.id} projectId={project.id} run={perform}
                 save={async (written, spoken) => {
