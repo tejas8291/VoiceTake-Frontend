@@ -157,3 +157,7 @@ Completed lines are saved as verified checkpoints. After a backend restart, choo
 ### Script pronunciation review
 
 The Studio can suggest review of amounts, numeric dates/times, abbreviations, Latin words in Hindi/Hinglish and selected story words/name candidates. Review a term, enter the intended spoken wording, preview the word or its original sentence, and save to the existing project/shared dictionary. Suggestions are heuristics, not detected audio errors; nothing is rewritten or regenerated automatically. See [pronunciation review behavior and validation](docs/pronunciation-review.md).
+
+## Saved line versions
+
+Compare current and earlier recordings under **Line versions** in the active script line. Restore a preferred version into a new take without calling TTS or changing other lines. Original takes stay saved, fixed timing is respected, and WAV/MP3/SRT exports remain available. History follows retake ancestry rather than guessing line matches across separate full generations. See [line history usage and limits](docs/line-take-history.md).

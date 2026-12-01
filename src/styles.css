@@ -1043,3 +1043,16 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .audio-quality-report li { margin-block: 1rem; overflow-wrap: anywhere; }
 .audio-quality-report li p { line-height: 1.7; }
 .audio-quality-report audio { width: 100%; max-width: 36rem; }
+
+/* Saved line versions use real audio and stay inside the active script line. */
+.line-take-history { margin-block: .8rem; padding: .8rem; border: 1px solid var(--border); border-radius: .65rem; min-width: 0; }
+.line-take-history > summary { cursor: pointer; font-weight: 650; line-height: 1.6; }
+.line-take-history > summary svg { vertical-align: middle; margin-right: .3rem; }
+.line-take-history label { display: grid; gap: .4rem; margin-block: .8rem; }
+.line-version-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.line-version-card { min-width: 0; padding: .8rem; border-radius: .6rem; background: var(--surface); border: 1px solid var(--border); overflow-wrap: anywhere; }
+.line-version-card p, .line-version-card small { font-size: .78rem; line-height: 1.6; }
+.line-version-card blockquote { margin: .75rem 0; line-height: 1.85; }
+.line-version-card small { display: block; color: var(--muted); margin-bottom: .5rem; }
+.line-version-card audio { width: 100%; min-width: 0; }
+@media (max-width: 1000px) { .line-version-comparison { grid-template-columns: minmax(0, 1fr); } }

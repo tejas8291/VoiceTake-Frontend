@@ -16,6 +16,7 @@ import { VoicePicker } from './VoicePicker'
 import { PauseField } from './PauseField'
 import { PronunciationEditor } from './PronunciationEditor'
 import { findPronunciationRisks } from './pronunciationRisks'
+import { LineTakeHistory } from './LineTakeHistory'
 import { AudioQualityReport } from './AudioQualityReport'
 import { StudioPlayer } from './StudioPlayer'
 import { RenderActivity } from './RenderActivity'
@@ -252,6 +253,25 @@ function Studio() {
     })
   }
 
+  function restoreLineVersion(index: number, sourceTakeId: string) {
+    if (!take) return
+    const projectId = project.id
+    void perform('Restoring line', async () => {
+      const restored = await api<Take>(`/takes/${take.id}/segments/${index}/restore`, json('POST', {
+        source_take_id: sourceTakeId, keep_timing: keepTiming, request_id: crypto.randomUUID(),
+      }))
+      setTakeCache(current => ({ ...current, [restored.id]: restored }))
+      setProjects(current => ({ ...current, items: current.items.map(item => item.id === projectId ? {
+        ...item,
+        scenes: item.scenes.map((scene, position) => position === index ? restored.scenes[index] : scene),
+        takeIds: item.takeIds.includes(restored.id) ? item.takeIds : [...item.takeIds, restored.id],
+        updatedAt: new Date().toISOString(),
+      } : item) }))
+      setSegmentPreview(undefined)
+      setViewTakeId(restored.id)
+    })
+  }
+
   function resumeGeneration() {
     if (!generationProgress) return
     void perform('Reconnecting generation', async () => {
@@ -471,6 +491,10 @@ function Studio() {
                   {segmentPreview?.index === index && (
                     <audio aria-label={`Preview of line ${index + 1}`} controls autoPlay src={segmentPreview.url} />
                   )}
+                {take?.status === 'ready' && sceneLayoutMatches && activeLine === index && <LineTakeHistory
+                  key={`${take.id}-${index}`} take={take} index={index} takeIds={project.takeIds}
+                  disabled={Boolean(busy)} restoring={busy === 'Restoring line'} canRestore={gapMatches && !changedLines.some((changed, position) => changed && position !== index)}
+                  onRestore={sourceTakeId => restoreLineVersion(index, sourceTakeId)} />}
                 <details className="line-settings">
                   <summary>Line settings</summary>
                   <div className="line-controls line-voice-controls">
