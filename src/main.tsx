@@ -16,6 +16,7 @@ import { VoicePicker } from './VoicePicker'
 import { PauseField } from './PauseField'
 import { PronunciationEditor } from './PronunciationEditor'
 import { findPronunciationRisks } from './pronunciationRisks'
+import { AudioQualityReport } from './AudioQualityReport'
 import { StudioPlayer } from './StudioPlayer'
 import { RenderActivity } from './RenderActivity'
 import { GenerationProgress } from './GenerationProgress'
@@ -615,6 +616,7 @@ function Studio() {
             <a className="studio-own-voice" href="/voices" onClick={event => { setVoiceTab('mine'); navigate('/voices', event) }}>Use your own voice</a>
           </aside>
         </div>
+        {take?.status === 'ready' && <AudioQualityReport key={take.id} take={take} />}
         <StudioPlayer take={take} previous={previous} takeId={takeId} takeIds={project.takeIds}
           disabled={Boolean(busy)} onSelect={setViewTakeId} />
         </>}

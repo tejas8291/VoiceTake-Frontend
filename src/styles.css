@@ -1037,3 +1037,9 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .pronunciation-preview-mode { font-size: .8rem; margin-block: .75rem; }
 .pronunciation-preview-mode { display: flex; align-items: center; gap: .5rem; }
 .pronunciation-preview-mode input[type="checkbox"] { width: auto; flex: none; margin: 0; }
+
+.audio-quality-report { margin-block: 1rem; min-width: 0; }
+.audio-quality-report ul { padding-left: 1.3rem; }
+.audio-quality-report li { margin-block: 1rem; overflow-wrap: anywhere; }
+.audio-quality-report li p { line-height: 1.7; }
+.audio-quality-report audio { width: 100%; max-width: 36rem; }
