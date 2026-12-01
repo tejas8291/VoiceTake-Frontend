@@ -56,6 +56,25 @@ export function PronunciationEditor(props: Props) {
     setWritten(''); setSpoken(''); setEditing(false); setAudio(undefined); setReviewKey(undefined); setWordOnly(false)
   }
 
+  function previewPronunciation(useCorrection: boolean) {
+    void props.run('Previewing pronunciation', async () => {
+      setAudio(undefined)
+      const response = await fetch('/api/pronunciations/preview', json('POST', {
+        scenes: [{ ...sourceScene, text: previewText, pause_before_ms: 0, pause_after_ms: 0 }], index: 0,
+        language: previewLanguage, voice_id: props.voiceId, project_id: props.projectId,
+        segment_gap_ms: 0, pronunciation: { written: written.trim(), spoken: useCorrection ? spoken.trim() : written.trim() },
+      }))
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}))
+        throw new Error(typeof error.detail === 'string' ? error.detail : 'Could not preview this pronunciation.')
+      }
+      setAudio(URL.createObjectURL(await response.blob()))
+      setMessage(useCorrection
+        ? 'Correction preview only. Save this pronunciation to use it in future generations.'
+        : 'As-written preview only. No pronunciation was saved.')
+    })
+  }
+
   return <div className="pronunciation-editor">
     {props.risks && <PronunciationReview risks={props.risks} aliases={props.aliases} disabled={props.disabled}
       onReview={risk => {
@@ -66,7 +85,7 @@ export function PronunciationEditor(props: Props) {
         setReviewKey(risk.key)
         setWordOnly(true)
         setAudio(undefined)
-        setMessage('Enter your preferred spoken wording, then preview before saving.')
+        setMessage('Listen as written, or enter your preferred spoken wording to compare before saving.')
         spokenInput.current?.focus()
       }} />}
 
@@ -88,21 +107,10 @@ export function PronunciationEditor(props: Props) {
         Preview word only
       </label>}
       <div className="actions">
+        <button type="button" disabled={props.disabled || !props.localPreview || !written.trim()}
+          onClick={() => previewPronunciation(false)}><Play size={15} aria-hidden="true" /> Listen as written</button>
         <button type="button" disabled={props.disabled || !props.localPreview || !written.trim() || !spoken.trim()}
-          onClick={() => void props.run('Previewing pronunciation', async () => {
-            setAudio(undefined)
-            const response = await fetch('/api/pronunciations/preview', json('POST', {
-              scenes: [{ ...sourceScene, text: previewText, pause_before_ms: 0, pause_after_ms: 0 }], index: 0,
-              language: previewLanguage, voice_id: props.voiceId, project_id: props.projectId,
-              segment_gap_ms: 0, pronunciation: { written: written.trim(), spoken: spoken.trim() },
-            }))
-            if (!response.ok) {
-              const error = await response.json().catch(() => ({}))
-              throw new Error(typeof error.detail === 'string' ? error.detail : 'Could not preview this pronunciation.')
-            }
-            setAudio(URL.createObjectURL(await response.blob()))
-            setMessage('Preview only. Save this pronunciation to use it in future generations.')
-          })}><Play size={15} aria-hidden="true" /> Preview pronunciation</button>
+          onClick={() => previewPronunciation(true)}><Play size={15} aria-hidden="true" /> Preview pronunciation</button>
         <button disabled={props.disabled || !written.trim() || !spoken.trim()}>{editing ? 'Update pronunciation' : 'Save pronunciation'}</button>
         {editing && <button type="button" disabled={props.disabled} onClick={reset}>Cancel</button>}
       </div>
