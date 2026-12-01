@@ -152,3 +152,8 @@ Scripts support up to 200 lines and 20,000 Unicode code points (500 per line). T
 ### Interrupted generation recovery
 
 Completed lines are saved as verified checkpoints. After a backend restart, choose Resume narration; valid audio is reused and changed/missing/corrupt lines are regenerated. Browser refresh reconnects to the existing project job. Recovery uses the existing SQLite database and local audio directory with a single backend owner; it is not a distributed queue. Older failed jobs without checkpoints require a new take. See [recovery behavior and validation](docs/generation-recovery.md).
+
+
+### Script pronunciation review
+
+The Studio can suggest review of amounts, numeric dates/times, abbreviations, Latin words in Hindi/Hinglish and selected story words/name candidates. Review a term, enter the intended spoken wording, preview the word or its original sentence, and save to the existing project/shared dictionary. Suggestions are heuristics, not detected audio errors; nothing is rewritten or regenerated automatically. See [pronunciation review behavior and validation](docs/pronunciation-review.md).

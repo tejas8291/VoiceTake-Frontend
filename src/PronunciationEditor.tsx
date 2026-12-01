@@ -1,10 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Pencil, Play, Trash2 } from 'lucide-react'
-import { json } from './api'
+import { detectLanguage, json } from './api'
+import { PronunciationReview } from './PronunciationReview'
+import { pronunciationKey } from './pronunciationRisks'
+import type { PronunciationRisk } from './pronunciationRisks'
 import type { LanguageChoice, Pronunciations, Scene } from './api'
 
 type Props = {
   aliases: Pronunciations
+  scenes?: Scene[]
+  risks?: PronunciationRisk[]
   disabled: boolean
   localPreview: boolean
   scene?: Scene
@@ -22,28 +27,49 @@ export function PronunciationEditor(props: Props) {
   const [editing, setEditing] = useState(false)
   const [audio, setAudio] = useState<string>()
   const [message, setMessage] = useState('')
+  const [reviewKey, setReviewKey] = useState<string>()
+  const [wordOnly, setWordOnly] = useState(false)
+  const spokenInput = useRef<HTMLInputElement>(null)
+  const reviewedLine = props.risks?.find(risk => risk.key === reviewKey)?.lines[0]
+  const sourceScene = reviewedLine === undefined ? props.scene : props.scenes?.[reviewedLine]
+
   const normalizedWord = written.trim().normalize('NFC')
   const escapedWord = normalizedWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const activeText = props.scene?.text.trim().normalize('NFC') || ''
+  const activeText = sourceScene?.text.trim().normalize('NFC') || ''
   const containsWord = Boolean(normalizedWord) && new RegExp(
     `(?<![\\p{L}\\p{N}\\p{M}_\\u200c\\u200d])${escapedWord}(?![\\p{L}\\p{N}\\p{M}_\\u200c\\u200d])`, 'iu',
   ).test(activeText)
-  const previewText = containsWord ? activeText : normalizedWord
+  const previewText = !wordOnly && containsWord ? activeText : normalizedWord
+  const previewLanguage = props.language === 'auto'
+    ? detectLanguage(props.scenes?.map(scene => scene.text).join(' ') || activeText || previewText) : props.language
   useEffect(() => () => { if (audio) URL.revokeObjectURL(audio) }, [audio])
-  useEffect(() => setAudio(undefined), [props.scene, props.voiceId, props.language])
+  useEffect(() => setAudio(undefined), [props.scene, props.scenes, props.voiceId, props.language, wordOnly])
 
   function change(field: 'written' | 'spoken', value: string) {
     setAudio(undefined)
     setMessage('')
-    if (field === 'written') setWritten(value)
+    if (field === 'written') { setWritten(value); setReviewKey(undefined) }
     else setSpoken(value)
   }
 
   function reset() {
-    setWritten(''); setSpoken(''); setEditing(false); setAudio(undefined)
+    setWritten(''); setSpoken(''); setEditing(false); setAudio(undefined); setReviewKey(undefined); setWordOnly(false)
   }
 
   return <div className="pronunciation-editor">
+    {props.risks && <PronunciationReview risks={props.risks} aliases={props.aliases} disabled={props.disabled}
+      onReview={risk => {
+        const saved = Object.entries(props.aliases).find(([word]) => pronunciationKey(word) === risk.key)
+        setWritten(saved?.[0] || risk.text)
+        setSpoken(saved?.[1] || '')
+        setEditing(Boolean(saved))
+        setReviewKey(risk.key)
+        setWordOnly(true)
+        setAudio(undefined)
+        setMessage('Enter your preferred spoken wording, then preview before saving.')
+        spokenInput.current?.focus()
+      }} />}
+
     <form onSubmit={event => {
       event.preventDefault()
       void props.run('Saving pronunciation', async () => {
@@ -54,16 +80,20 @@ export function PronunciationEditor(props: Props) {
     }}>
       <label>Written word <input value={written} disabled={props.disabled || editing} required maxLength={100}
         onChange={event => change('written', event.target.value)} placeholder="बेडरूम" /></label>
-      <label>Say it as <input value={spoken} disabled={props.disabled} required maxLength={100}
+      <label>Say it as <input ref={spokenInput} value={spoken} disabled={props.disabled} required maxLength={100}
         onChange={event => change('spoken', event.target.value)} placeholder="बेड रूम" /></label>
       <p className="help">Only the spoken pronunciation changes. Your script and subtitles keep the original spelling.</p>
+      {normalizedWord && <label className="checkbox pronunciation-preview-mode">
+        <input type="checkbox" checked={wordOnly} disabled={props.disabled} onChange={event => { setWordOnly(event.target.checked); setAudio(undefined) }} />
+        Preview word only
+      </label>}
       <div className="actions">
         <button type="button" disabled={props.disabled || !props.localPreview || !written.trim() || !spoken.trim()}
           onClick={() => void props.run('Previewing pronunciation', async () => {
             setAudio(undefined)
             const response = await fetch('/api/pronunciations/preview', json('POST', {
-              scenes: [{ ...props.scene, text: previewText, pause_before_ms: 0, pause_after_ms: 0 }], index: 0,
-              language: props.language, voice_id: props.voiceId, project_id: props.projectId,
+              scenes: [{ ...sourceScene, text: previewText, pause_before_ms: 0, pause_after_ms: 0 }], index: 0,
+              language: previewLanguage, voice_id: props.voiceId, project_id: props.projectId,
               segment_gap_ms: 0, pronunciation: { written: written.trim(), spoken: spoken.trim() },
             }))
             if (!response.ok) {
@@ -76,7 +106,7 @@ export function PronunciationEditor(props: Props) {
         <button disabled={props.disabled || !written.trim() || !spoken.trim()}>{editing ? 'Update pronunciation' : 'Save pronunciation'}</button>
         {editing && <button type="button" disabled={props.disabled} onClick={reset}>Cancel</button>}
       </div>
-      <p className="help">Preview uses the active speaker. If the active line contains this word, you will hear it in that sentence; otherwise you will hear the word alone.</p>
+      <p className="help">Preview uses the reviewed line’s speaker (or the active line for manual entries). Turn off word-only preview to hear the sentence when it contains this word.</p>
       {normalizedWord && <p className="pronunciation-sample" lang={props.language === 'en' ? 'en' : 'hi'}>Preview text: {previewText}</p>}
       {!props.localPreview && <p className="help">Pronunciation preview is available with local voices.</p>}
     </form>
@@ -87,7 +117,7 @@ export function PronunciationEditor(props: Props) {
       <span><strong>{word}</strong><span aria-hidden="true"> → </span>{pronunciation}</span>
       <div className="actions">
         <button type="button" disabled={props.disabled} aria-label={`Edit pronunciation for ${word}`} onClick={() => {
-          setWritten(word); setSpoken(pronunciation); setEditing(true); setMessage(''); setAudio(undefined)
+          setWritten(word); setSpoken(pronunciation); setEditing(true); setMessage(''); setAudio(undefined); setReviewKey(undefined)
         }}><Pencil size={14} aria-hidden="true" /> Edit</button>
         <button type="button" disabled={props.disabled} aria-label={`Remove pronunciation for ${word}`}
           onClick={() => void props.run('Removing pronunciation', async () => {
