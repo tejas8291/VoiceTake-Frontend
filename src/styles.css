@@ -1020,3 +1020,7 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .script-section-nav label { display: grid; gap: .3rem; font-size: .8rem; min-width: 0; }
 .script-section-nav select { max-width: 100%; }
 .script-section-nav > span { flex: 1 1 180px; font-size: .78rem; color: var(--muted); line-height: 1.6; }
+
+.generation-recovery { padding: 1rem 1.25rem; margin-bottom: 1rem; border: 1px solid #cfb979; background: #fcf8eb; border-radius: .85rem; }
+.generation-recovery h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.generation-recovery p { line-height: 1.65; overflow-wrap: anywhere; }
