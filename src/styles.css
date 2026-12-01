@@ -1035,3 +1035,5 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .pronunciation-review li small { color: #335540; }
 .pronunciation-review li button { justify-self: start; }
 .pronunciation-preview-mode { font-size: .8rem; margin-block: .75rem; }
+.pronunciation-preview-mode { display: flex; align-items: center; gap: .5rem; }
+.pronunciation-preview-mode input[type="checkbox"] { width: auto; flex: none; margin: 0; }
