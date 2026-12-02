@@ -56,7 +56,7 @@ Start the companion FastAPI backend on 127.0.0.1:8000. Vite forwards relative /a
 ## Project structure
 
 ```text
-src/             Studio, voice picker, profiles, projects and styles
+src/             App, pages, feature modules and shared contracts
 src/assets/      UI image and rendering animation
 index.html       Browser entry point
 vite.config.ts   Local host, port and API proxy
@@ -165,3 +165,7 @@ Compare current and earlier recordings under **Line versions** in the active scr
 ## Character voice profiles
 
 Save a named character's available local Hindi voice, delivery, speed, gain and pauses, then assign it to script lines. Reuse profiles across this browser's projects and explicitly apply changes to assigned lines without rewriting other projects or generated takes. Per-line overrides remain available. Profiles do not add new models or language support, and are not synced across devices. See [character profile usage and limits](docs/character-profiles.md).
+
+## Code organization
+
+[Architecture guide](docs/architecture.md) describes folder responsibilities, dependency rules, validation commands and remaining limitations.

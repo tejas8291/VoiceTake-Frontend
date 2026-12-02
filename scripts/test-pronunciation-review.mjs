@@ -8,10 +8,10 @@ import { createRequire } from 'node:module'
 const output = mkdtempSync(join(tmpdir(), 'voicetake-pronunciation-tests-'))
 try {
   execFileSync(process.execPath, [resolve('node_modules/typescript/bin/tsc'),
-    'src/pronunciationRisks.ts', 'src/api.ts', '--target', 'ES2022', '--module', 'commonjs',
+    'src/features/pronunciation/pronunciationRisks.ts', 'src/shared/api/client.ts', '--target', 'ES2022', '--module', 'commonjs',
     '--skipLibCheck', '--outDir', output], { stdio: 'inherit' })
   writeFileSync(join(output, 'package.json'), '{"type":"commonjs"}')
-  const { findPronunciationRisks } = createRequire(import.meta.url)(join(output, 'pronunciationRisks.js'))
+  const { findPronunciationRisks } = createRequire(import.meta.url)(join(output, 'features/pronunciation/pronunciationRisks.js'))
   const scan = (texts, language = 'auto') => findPronunciationRisks(texts.map(text => ({ text, style: 'auto' })), language)
   const sample = 'आरव ने YouTube पर ₹1,499 का offer 01/12/2026 को 12:30 PM पर देखा।'
   const risks = scan([sample, 'YouTube पर ₹1,499 फिर दिखा।'])
