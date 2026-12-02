@@ -8,12 +8,12 @@ import { createRequire } from 'node:module'
 const output = mkdtempSync(join(tmpdir(), 'voicetake-character-tests-'))
 try {
   execFileSync(process.execPath, [resolve('node_modules/typescript/bin/tsc'),
-    'src/characterProfiles.ts', 'src/api.ts', 'src/projects.ts', '--target', 'ES2022', '--module', 'commonjs',
+    'src/features/characters/characterProfiles.ts', 'src/shared/api/client.ts', 'src/features/projects/projectStorage.ts', '--target', 'ES2022', '--module', 'commonjs',
     '--skipLibCheck', '--outDir', output], { stdio: 'inherit' })
   writeFileSync(join(output, 'package.json'), '{"type":"commonjs"}')
   const require = createRequire(import.meta.url)
-  const { applyCharacter, applyCharacterToAssigned, canApplyCharacter, loadCharacterProfiles, profileError, hasCharacterOverrides } = require(join(output, 'characterProfiles.js'))
-  const { loadProjects, saveProjects, newProject } = require(join(output, 'projects.js'))
+  const { applyCharacter, applyCharacterToAssigned, canApplyCharacter, loadCharacterProfiles, profileError, hasCharacterOverrides } = require(join(output, 'features/characters/characterProfiles.js'))
+  const { loadProjects, saveProjects, newProject } = require(join(output, 'features/projects/projectStorage.js'))
   const profile = { id: '12345678-1234-1234-1234-123456789abc', name: 'आरव', speaker: 'hindi-natural-male-psi',
     style: 'warning', speed: 'slow', gain_db: -3, pause_before_ms: 400, pause_after_ms: 200, kind: 'dialogue' }
   assert.equal(profileError(profile, []), '')

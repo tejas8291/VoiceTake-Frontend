@@ -8,10 +8,10 @@ import { createRequire } from 'node:module'
 const output = mkdtempSync(join(tmpdir(), 'voicetake-script-tests-'))
 try {
   execFileSync(process.execPath, [resolve('node_modules/typescript/bin/tsc'),
-    'src/storySegments.ts', 'src/api.ts', '--target', 'ES2022', '--module', 'commonjs',
+    'src/features/studio/scriptSegments.ts', 'src/shared/api/client.ts', '--target', 'ES2022', '--module', 'commonjs',
     '--skipLibCheck', '--outDir', output], { stdio: 'inherit' })
   writeFileSync(join(output, 'package.json'), '{"type":"commonjs"}')
-  const { splitStory, scriptIssues, characterCount } = createRequire(import.meta.url)(join(output, 'storySegments.js'))
+  const { splitStory, scriptIssues, characterCount } = createRequire(import.meta.url)(join(output, 'features/studio/scriptSegments.js'))
   const normalizeSpaces = text => text.replace(/\s+/gu, ' ').trim()
   const paragraph = 'आरव कमरे की तरफ बढ़े। '.repeat(35).trim()
   const split = splitStory(paragraph, 'slow')
