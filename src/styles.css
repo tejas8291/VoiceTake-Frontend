@@ -928,11 +928,11 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 @media (prefers-reduced-motion: reduce) { .draft-save-status[data-save-state="saving"] svg { animation: none; } }
 
 /* Live libraries retain real project data and use original audio activity artwork. */
-.workspace-banner { position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.4rem, 4vw, 2.5rem); min-height: 190px; border-radius: 1rem; background: linear-gradient(115deg,#173d2e,#365b42); color: #f6f1df; align-items: center; }
+.workspace-banner { position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.15rem, 2.4vw, 1.6rem); min-height: 138px; border-radius: 1rem; background: linear-gradient(115deg,#173d2e,#365b42); color: #f6f1df; align-items: center; }
 .workspace-banner::after { content: ''; position: absolute; pointer-events: none; z-index: -1; right: -6%; bottom: -125px; width: 60%; height: 210px; border: 1px solid #d2bf825e; border-radius: 50%; transform: rotate(-14deg); }
-.workspace-banner h1 { color: #f6f1df; }
-.workspace-banner p { color: #d6e0ce; max-width: 36rem; }
-.workspace-eyebrow { display: block; font-size: .68rem; letter-spacing: .16em; color: #c0d4b5; margin-bottom: .65rem; }
+.workspace-banner h1 { color: #f6f1df; font-size: clamp(1.7rem, 3vw, 2.35rem); margin-block: 0 .45rem; }
+.workspace-banner p { color: #d6e0ce; max-width: 36rem; margin-block: 0; line-height: 1.65; }
+.workspace-eyebrow { display: block; font-size: .68rem; letter-spacing: .16em; color: #c0d4b5; margin-bottom: .5rem; }
 .workspace-banner .primary { background: #f3edd5; color: #244333; border-color: #f3edd5; flex: none; }
 .project-list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin: 1.8rem 0 .85rem; }
 .project-list-heading h2 { font-size: 1.15rem; margin: 0; }
@@ -955,7 +955,7 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .voice-art[data-playing="true"] .voice-art-bars i { animation: voice-art-speak .65s ease-in-out infinite alternate; }
 @keyframes voice-art-speak { from { transform: scaleY(.35); opacity: .55; } to { transform: scaleY(1); opacity: .95; } }
 @media (max-width: 900px) { .voice-gallery .voice-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 600px) { .workspace-banner { flex-direction: column; align-items: flex-start; gap: 1rem; min-height: 210px; } .voice-gallery .voice-cards { grid-template-columns: 1fr; } .project-list .project-card > button { margin-left: 0; width: 100%; } .project-list .project-card > div { flex-basis: calc(100% - 5rem); } }
+@media (max-width: 600px) { .workspace-banner { flex-direction: column; align-items: flex-start; gap: .85rem; min-height: 0; } .voice-gallery .voice-cards { grid-template-columns: 1fr; } .project-list .project-card > button { margin-left: 0; width: 100%; } .project-list .project-card > div { flex-basis: calc(100% - 5rem); } }
 @media (prefers-reduced-motion: reduce) { .voice-art[data-playing="true"] .voice-art-bars i { animation: none; transform: scaleY(.7); } }
 .voice-gallery .voice-card { display: grid; grid-template-columns: minmax(0,1fr) auto; }
 .voice-gallery .voice-art { grid-column: 1 / -1; }
@@ -987,7 +987,7 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 @media (prefers-reduced-motion: reduce) { .home-orbit { animation: none; } }
 
 /* Shared creative workspace styling; controls and saved data retain their existing behavior. */
-.studio-banner { min-height: 150px; padding: 1.5rem 2rem; }
+.studio-banner { min-height: 132px; padding: 1.25rem 1.6rem; }
 .workspace-banner > div { min-width: 0; position: relative; z-index: 1; }
 .workspace-banner h1 { overflow-wrap: anywhere; line-height: 1.3; }
 .workspace-banner .engine { background: #f5f1df; color: #294737; flex-shrink: 0; padding: .45rem .65rem; border-radius: 2rem; }
@@ -1002,7 +1002,7 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .studio-side .panel { border-radius: .85rem; }
 .help-page { max-width: 1180px; margin-inline: auto; }
 .help-heading.workspace-banner { display: flex; margin-bottom: 1rem; }
-.help-heading.workspace-banner h1 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+.help-heading.workspace-banner h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); }
 .help-shortcuts { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem 2rem; }
 .help-shortcuts a { display: inline-flex; align-items: center; gap: .75rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--surface); font-weight: 650; text-decoration: none; }
 .help-faq-heading { font-size: 1.25rem; }
@@ -1093,4 +1093,22 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 @media (max-width: 600px) {
   .project-create label { flex-basis: 100%; }
   .project-create button { flex: 1 1 120px; }
+}
+
+/* Shared navigation and footer details keep working pages focused on their content. */
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+.workspace-header .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #d1dfbc; }
+.site-footer { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.site-footer-inner { padding-block: 2rem; gap: 1.5rem 2.5rem; }
+.footer-brand p { max-width: 32ch; line-height: 1.7; }
+.site-footer nav a { min-height: 36px; display: inline-flex; align-items: center; }
+.footer-bottom { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; padding-block: 1rem; border-top: 1px solid #ffffff26; color: #d2dfd4; font-size: .78rem; line-height: 1.6; }
+.workspace-footer { width: min(1180px, calc(100% - 2rem)); margin: 2rem auto 0; padding-block: 1rem; border-top: 1px solid var(--border); display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.workspace-footer nav { display: flex; gap: 1.25rem; }
+.workspace-footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .2em; }
+@media (max-width: 600px) {
+  .site-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-block: 1.5rem; }
+  .footer-brand { grid-column: 1 / -1; }
+  .site-footer nav a { min-height: 44px; }
+  .workspace-footer { margin-top: 1.5rem; }
 }

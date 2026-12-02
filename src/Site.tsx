@@ -57,10 +57,12 @@ export function SiteFrame({ path, navigate, children }: {
           <a href="/" className="identity" onClick={event => goTo('/', event)}>
             <span className="logo"><AudioLines size={21} aria-hidden="true" /></span> VoiceTake
           </a>
-          <button type="button" className="nav-toggle" aria-expanded={menuOpen} aria-controls="site-navigation"
-            onClick={() => setMenuOpen(open => !open)}>
+          <button type="button" className="nav-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="site-navigation"
+            onClick={() => setMenuOpen(open => !open)} onKeyDown={event => {
+              if (event.key === 'Escape') setMenuOpen(false)
+            }}>
             {menuOpen ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
-            Menu
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
           <nav id="site-navigation" className={menuOpen ? 'site-nav is-open' : 'site-nav'}
             aria-label="Main navigation" onKeyDown={event => {
@@ -96,6 +98,17 @@ export function SiteFrame({ path, navigate, children }: {
             <a href="/help" onClick={event => goTo('/help', event)}>Help center</a>
           </nav>
         </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} VoiceTake</span>
+          <span>Built for your next story.</span>
+        </div>
+      </footer>}
+      {['/projects', '/voices', '/help'].includes(path) && <footer className="workspace-footer">
+        <span>VoiceTake · Your narration workspace</span>
+        <nav aria-label="Workspace footer links">
+          <a href="/studio" onClick={event => goTo('/studio', event)}>Studio</a>
+          <a href="/help" onClick={event => goTo('/help', event)}>Help</a>
+        </nav>
       </footer>}
     </>
   )
