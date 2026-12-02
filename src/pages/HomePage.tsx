@@ -1,5 +1,5 @@
 import { ArrowRight, Captions, Mic2, RotateCcw } from 'lucide-react'
-import type { Navigate } from '../app/navigation'
+import type { Navigate } from '../shared/types/navigation'
 
 export function HomePage({ navigate }: { navigate: Navigate }) {
   return (

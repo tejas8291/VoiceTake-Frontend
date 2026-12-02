@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import type { Navigate } from '../app/navigation'
+import type { Navigate } from '../shared/types/navigation'
 
 export function HelpPage({ navigate }: { navigate: Navigate }) {
   const questions = [

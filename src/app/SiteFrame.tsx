@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { AudioLines, Menu, X } from 'lucide-react'
 import { pages } from './navigation'
-import type { Navigate } from './navigation'
+import type { Navigate } from '../shared/types/navigation'
 
 export function SiteFrame({ path, navigate, children }: {
   path: string

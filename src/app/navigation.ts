@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { MouseEvent } from 'react'
+import type { Navigate } from '../shared/types/navigation'
 
 export const pages = [
   ['/', 'Home'],
@@ -8,9 +8,6 @@ export const pages = [
   ['/voices', 'Voice library'],
   ['/help', 'Help'],
 ] as const
-
-type Route = (typeof pages)[number][0]
-export type Navigate = (route: Route, event?: MouseEvent<HTMLAnchorElement>) => void
 
 export function useSite() {
   const [path, setPath] = useState(window.location.pathname.replace(/\/$/, '') || '/')

@@ -26,7 +26,7 @@ src/
 
 ## Ownership and dependency rules
 
-Application composition imports features and pages. Features may use shared contracts, helpers and components. Shared modules must not import application or feature code. Pages and the site frame use `app/navigation.ts`; navigation does not depend on the app controller. Pure models and text helpers do not import the HTTP client.
+Application composition imports features and pages. Features may use shared contracts, helpers and components. Shared modules must not import application or feature code. Features must not import app/pages; shared navigation types live in shared/types/navigation.ts. Pages and the site frame use `app/navigation.ts`; navigation does not depend on the app controller. Pure models and text helpers do not import the HTTP client.
 
 `app/VoiceTakeApp.tsx` owns the current project, take cache and generation actions. Controlled views receive state and callbacks. `features/generation/hooks/useGenerationJob.ts` owns polling/reconnection, and `features/projects/hooks/useDraftSave.ts` owns persistence feedback. Do not introduce a second job poller or project store inside a component.
 
@@ -38,6 +38,6 @@ Drafts and character profiles remain in browser localStorage; takes, pronunciati
 
 ## Validation and known limits
 
-Run `npm run build`, `npm run test:script`, `npm run test:pronunciation` and `npm run test:characters`. The build includes strict TypeScript and unused-code checks. Test runners compile the real nested source paths.
+Run `npm run build`, `npm run test:script`, `npm run test:pronunciation` and `npm run test:characters`. The build includes strict TypeScript, unused-code checks and scripts/check-architecture.mjs, which verifies relative imports and shared/feature dependency boundaries. Test runners compile the real nested source paths.
 
 The app coordinator still contains substantial page/action state. Extracting further page controllers and consolidating accumulated CSS overrides should be separate, behavior-tested changes. Browser draft parsing needs stronger runtime validation and preservation of damaged records. Folder organization improves navigation; it does not make those issues disappear.

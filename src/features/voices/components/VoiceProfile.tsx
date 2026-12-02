@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Mic2, Square, Upload } from 'lucide-react'
 import type { StudioStatus } from '../../../shared/types/voiceTake'
-import type { Navigate } from '../../../app/navigation'
+import type { Navigate } from '../../../shared/types/navigation'
 
 const maxRecordingSeconds = 120
 const maxRecordingBytes = 10 * 1024 * 1024
