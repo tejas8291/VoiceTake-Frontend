@@ -16,6 +16,9 @@ import { VoicePicker } from './VoicePicker'
 import { PauseField } from './PauseField'
 import { PronunciationEditor } from './PronunciationEditor'
 import { findPronunciationRisks } from './pronunciationRisks'
+import { CharacterProfileLibrary } from './CharacterProfileLibrary'
+import { applyCharacter, applyCharacterToAssigned, canApplyCharacter, hasCharacterOverrides } from './characterProfiles'
+import type { CharacterProfile } from './characterProfiles'
 import { LineTakeHistory } from './LineTakeHistory'
 import { AudioQualityReport } from './AudioQualityReport'
 import { StudioPlayer } from './StudioPlayer'
@@ -118,6 +121,7 @@ function Studio() {
   const canUseCharacters = Boolean(status?.has_local_characters && resolvedLanguage !== 'en')
   const compatiblePresets = (projects.voicePresets || []).filter(voice =>
     !voice.languages || voice.languages.includes(resolvedLanguage))
+  const characterProfiles = projects.characterProfiles || []
   const narratorSaved = projects.voicePresets?.some(voice => voice.id === narratorVoice?.id)
   const canGenerate = status?.provider === 'demo' || Boolean(narratorVoice || status?.voice || status?.has_default_voice)
 
@@ -133,6 +137,21 @@ function Studio() {
   function setScenes(next: Scene[] | ((values: Scene[]) => Scene[])) {
     setSegmentPreview(undefined)
     updateProject({ scenes: typeof next === 'function' ? next(scenes) : next })
+  }
+
+  function saveCharacterProfile(profile: CharacterProfile) {
+    setProjects(current => {
+      const profiles = current.characterProfiles || []
+      return { ...current, characterProfiles: profiles.some(item => item.id === profile.id)
+        ? profiles.map(item => item.id === profile.id ? profile : item) : [...profiles, profile] }
+    })
+  }
+
+  function assignCharacter(index: number, id: string) {
+    if (!id) { updateScene(index, { character_id: undefined }); return }
+    const profile = characterProfiles.find(item => item.id === id)
+    if (!profile || !canApplyCharacter(profile, status, resolvedLanguage)) return
+    setScenes(values => values.map((scene, position) => position === index ? applyCharacter(scene, profile) : scene))
   }
 
   function setNarratorVoice(voice: Voice | undefined) {
@@ -292,7 +311,9 @@ function Studio() {
     || (scene.pause_after_ms ?? 0) !== (take?.scenes[index]?.pause_after_ms ?? 0)
     || (scene.speed ?? 'normal') !== (take?.scenes[index]?.speed ?? 'normal')
     || (scene.speaker ?? 'narrator') !== (take?.scenes[index]?.speaker ?? 'narrator')
-    || (scene.gain_db ?? 0) !== (take?.scenes[index]?.gain_db ?? 0))
+    || (scene.gain_db ?? 0) !== (take?.scenes[index]?.gain_db ?? 0)
+    || (scene.character_id ?? null) !== (take?.scenes[index]?.character_id ?? null)
+    || (scene.kind ?? 'narration') !== (take?.scenes[index]?.kind ?? 'narration'))
 
   function importScript() {
     if (importIssues.length) {
@@ -458,12 +479,22 @@ function Studio() {
                   setActiveLine(activeLine === index ? -1 : index)
                 }}>
                   <span className="line-number">Line {index + 1} · {scene.kind === 'dialogue' ? 'Dialogue' : 'Narration'}</span>
-                  <span className="line-speaker-name">{scene.speaker && scene.speaker !== 'narrator'
+                  <span className="line-speaker-name">{characterProfiles.find(profile => profile.id === scene.character_id)?.name && <>{characterProfiles.find(profile => profile.id === scene.character_id)?.name} · </>}{scene.speaker && scene.speaker !== 'narrator'
                     ? voiceName({ id: scene.speaker, name: scene.speaker })
                     : narratorVoice ? 'Narrator · ' + voiceName(narratorVoice) : 'Narrator'}</span>
                   {activeLine !== index && <span className="line-excerpt">{scene.text || 'Write this line…'}</span>}
                 </summary>
               <fieldset disabled={Boolean(busy)} aria-label={`Edit line ${index + 1}`}>
+                {characterProfiles.length > 0 && <div className="line-character-assignment">
+                  <label>Character<select aria-label={`Character for line ${index + 1}`} value={scene.character_id || ''}
+                    onChange={event => assignCharacter(index, event.target.value)}>
+                    <option value="">No character profile</option>
+                    {scene.character_id && !characterProfiles.some(profile => profile.id === scene.character_id) && <option value={scene.character_id}>Unavailable saved profile</option>}
+                    {characterProfiles.map(profile => <option key={profile.id} value={profile.id} disabled={!canApplyCharacter(profile, status, resolvedLanguage)}>{profile.name} · {voiceName(profile.speaker)}</option>)}
+                  </select></label>
+                  <p className="help">Selecting a character applies its saved settings. Clearing it keeps this line’s voice and settings.</p>
+                  {characterProfiles.filter(profile => profile.id === scene.character_id && hasCharacterOverrides(scene, profile)).map(profile => <p key={profile.id} className="help">Custom line settings. <button type="button" disabled={!canApplyCharacter(profile, status, resolvedLanguage)} onClick={() => assignCharacter(index, profile.id)}>Apply {profile.name} to this line</button></p>)}
+                </div>}
                 <div className="line-speaker">
                   {(canUseCharacters || hasCharacterLines) && <label>Speaker
                       <select aria-label={`Speaker for line ${index + 1}`} value={scene.speaker ?? 'narrator'}
@@ -569,6 +600,9 @@ function Studio() {
           </section>
           <aside className="studio-side">
             {voicePicker}
+            <CharacterProfileLibrary key={project.id} profiles={characterProfiles} scenes={scenes} status={status}
+              language={resolvedLanguage} disabled={Boolean(busy)} onSave={saveCharacterProfile}
+              onApply={profile => { if (canApplyCharacter(profile, status, resolvedLanguage)) setScenes(values => applyCharacterToAssigned(values, profile)) }} />
             <details className="panel director-settings">
               <summary>Delivery</summary>
             <div className="script-delivery">

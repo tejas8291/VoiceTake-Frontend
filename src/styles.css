@@ -1056,3 +1056,13 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .line-version-card small { display: block; color: var(--muted); margin-bottom: .5rem; }
 .line-version-card audio { width: 100%; min-width: 0; }
 @media (max-width: 1000px) { .line-version-comparison { grid-template-columns: minmax(0, 1fr); } }
+
+.character-profile-library > ul { list-style: none; margin: .75rem 0; padding: 0; }
+.character-profile-library li { padding-block: .7rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.character-profile-library li > small { display: block; color: var(--muted); line-height: 1.7; margin-block: .3rem; }
+.character-profile-library .actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.character-profile-library button { white-space: normal; }
+.character-profile-form fieldset { display: grid; gap: .7rem; padding: .75rem 0 0; border: 0; min-width: 0; }
+.character-profile-form label, .line-character-assignment label { display: grid; gap: .3rem; min-width: 0; }
+.character-profile-form input, .character-profile-form select, .line-character-assignment select { width: 100%; min-width: 0; }
+.line-character-assignment { margin-bottom: .7rem; }

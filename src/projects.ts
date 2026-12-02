@@ -1,3 +1,5 @@
+import { loadCharacterProfiles } from './characterProfiles'
+import type { CharacterProfile } from './characterProfiles'
 import type { LanguageChoice, Scene, Voice } from './api'
 
 export const legacyProjectId = '00000000-0000-0000-0000-000000000000'
@@ -17,7 +19,7 @@ export type Project = {
   importDraft?: boolean
 }
 
-export type Projects = { activeId: string; items: Project[]; voicePresets?: Voice[] }
+export type Projects = { activeId: string; items: Project[]; voicePresets?: Voice[]; characterProfiles?: CharacterProfile[] }
 
 export function newProject(name: string, scenes: Scene[] = [{ text: '', style: 'auto' }]): Project {
   return {
@@ -31,7 +33,7 @@ export function loadProjects(sample: Scene[]): Projects {
     const saved = localStorage.getItem(storageKey)
     if (saved) {
       const data: Projects = JSON.parse(saved)
-      if (Array.isArray(data.items) && data.items.some(project => project.id === data.activeId)) return data
+      if (Array.isArray(data.items) && data.items.some(project => project.id === data.activeId)) return { ...data, characterProfiles: loadCharacterProfiles(data.characterProfiles) }
     }
   } catch {
     // The editor can still start when browser storage is unavailable.
