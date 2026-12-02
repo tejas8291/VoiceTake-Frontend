@@ -1066,3 +1066,31 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .character-profile-form label, .line-character-assignment label { display: grid; gap: .3rem; min-width: 0; }
 .character-profile-form input, .character-profile-form select, .line-character-assignment select { width: 100%; min-width: 0; }
 .line-character-assignment { margin-bottom: .7rem; }
+
+/* Keep keyboard navigation visible against dark surfaces and inside the editor. */
+.workspace-header :is(a, button):focus-visible,
+.workspace-banner :is(a, button):focus-visible,
+.site-footer a:focus-visible { outline-color: #f3edd5; }
+.studio-page .script-line > summary:focus-visible { outline-offset: -3px; }
+@media (pointer: coarse), (max-width: 760px) {
+  .studio-side .panel > summary,
+  .audio-quality-report > summary,
+  .line-take-history > summary,
+  .pronunciation-review > summary { min-height: 44px; padding-block: .65rem; }
+  .playback-retry { min-height: 44px; }
+  .export-options a { min-height: 44px; display: flex; align-items: center; }
+}
+
+/* Cream banner actions keep readable contrast when hovered, pressed or expanded. */
+.workspace-banner button.primary:hover:not(:disabled),
+.workspace-banner button.primary:active:not(:disabled) {
+  background: #e7dfbf;
+  border-color: #e7dfbf;
+  color: #244333;
+}
+.project-create label { min-width: 0; max-width: 100%; }
+.project-create input { width: 100%; min-width: 0; }
+@media (max-width: 600px) {
+  .project-create label { flex-basis: 100%; }
+  .project-create button { flex: 1 1 120px; }
+}

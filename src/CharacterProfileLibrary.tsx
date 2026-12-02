@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Plus, Pencil } from 'lucide-react'
 import { styles, voiceName } from './api'
 import type { Scene, StudioStatus } from './api'
@@ -15,7 +15,20 @@ type Props = {
 export function CharacterProfileLibrary({ profiles, scenes, status, language, disabled, onSave, onApply }: Props) {
   const [draft, setDraft] = useState<CharacterProfile>()
   const [error, setError] = useState('')
-  function edit(profile: CharacterProfile) { setDraft({ ...profile }); setError('') }
+  const newCharacterButton = useRef<HTMLButtonElement>(null)
+  const returnFocus = useRef<HTMLButtonElement | null>(null)
+  useEffect(() => {
+    if (draft || !returnFocus.current) return
+    const target = returnFocus.current.isConnected ? returnFocus.current : newCharacterButton.current
+    if (target && !target.disabled) target.focus()
+    else newCharacterButton.current?.closest('details')?.querySelector('summary')?.focus()
+    returnFocus.current = null
+  }, [draft])
+  function edit(profile: CharacterProfile, trigger: HTMLButtonElement) {
+    returnFocus.current = trigger
+    setDraft({ ...profile })
+    setError('')
+  }
   function update(patch: Partial<CharacterProfile>) { setDraft(current => current ? { ...current, ...patch } : current); setError('') }
   return <details className="panel character-profile-library">
     <summary>Character profiles{profiles.length > 0 && <span className="pronunciation-count">{profiles.length}</span>}</summary>
@@ -27,16 +40,16 @@ export function CharacterProfileLibrary({ profiles, scenes, status, language, di
       return <li key={profile.id}>
         <strong>{profile.name}</strong><small>{voiceName(profile.speaker)} · {profile.style}</small>
         <div className="actions">
-          <button type="button" disabled={disabled} onClick={() => edit(profile)} aria-label={`Edit character ${profile.name}`}><Pencil size={13} aria-hidden="true" /> Edit</button>
+          <button type="button" disabled={disabled} onClick={event => edit(profile, event.currentTarget)} aria-label={`Edit character ${profile.name}`}><Pencil size={13} aria-hidden="true" /> Edit</button>
           <button type="button" disabled={disabled || !count || !canApplyCharacter(profile, status, language)}
             onClick={() => onApply(profile)}>Apply to {count} assigned {count === 1 ? 'line' : 'lines'}</button>
         </div>
       </li>
     })}</ul>
-    {!draft && <button type="button" disabled={disabled || profiles.length >= characterProfileLimit || status?.provider !== 'demo' || !status.local_character_voices?.some(voice => characterVoices.includes(voice as CharacterProfile['speaker']))} onClick={() => edit({
+    {!draft && <button ref={newCharacterButton} type="button" disabled={disabled || profiles.length >= characterProfileLimit || status?.provider !== 'demo' || !status.local_character_voices?.some(voice => characterVoices.includes(voice as CharacterProfile['speaker']))} onClick={event => edit({
       id: crypto.randomUUID(), name: '', speaker: characterVoices.find(voice => status?.local_character_voices?.includes(voice)) || 'hindi-natural-male', style: 'auto', speed: 'normal',
       gain_db: 0, pause_before_ms: 0, pause_after_ms: 0, kind: 'dialogue',
-    })}><Plus size={14} aria-hidden="true" /> New character</button>}
+    }, event.currentTarget)}><Plus size={14} aria-hidden="true" /> New character</button>}
     {draft && <form className="character-profile-form" onSubmit={event => {
       event.preventDefault()
       if (status?.provider !== 'demo' || !status.local_character_voices?.includes(draft.speaker)) { setError('Choose a voice available in the local engine.'); return }
@@ -48,7 +61,7 @@ export function CharacterProfileLibrary({ profiles, scenes, status, language, di
       onSave({ ...draft, name: draft.name.normalize('NFC').trim() }); setDraft(undefined)
     }}>
       <fieldset disabled={disabled}>
-        <label>Character name<input aria-label="Character name" value={draft.name} onChange={event => update({ name: event.target.value })} /></label>
+        <label>Character name<input autoFocus aria-label="Character name" value={draft.name} onChange={event => update({ name: event.target.value })} /></label>
         <label>Character voice<select aria-label="Character voice" value={draft.speaker} onChange={event => update({ speaker: event.target.value as CharacterProfile['speaker'] })}>
           {characterVoices.map(voice => <option key={voice} value={voice} disabled={!status?.local_character_voices?.includes(voice)}>{voiceName(voice)}{!status?.local_character_voices?.includes(voice) ? ' · Unavailable' : ''}</option>)}
         </select></label>

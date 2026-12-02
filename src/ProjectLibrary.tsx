@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowRight, FileText, Plus } from 'lucide-react'
 import { languageNames } from './api'
 import type { Project } from './projects'
@@ -15,11 +15,12 @@ const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' })
 
 export function ProjectLibrary({ projects, disabled, onOpen, onCreate }: Props) {
   const [creating, setCreating] = useState(false)
+  const newProjectButton = useRef<HTMLButtonElement>(null)
   return (
     <>
       <div className="page-heading workspace-banner">
         <div><span className="workspace-eyebrow">YOUR STORY SHELF</span><h1 id="page-title" tabIndex={-1}>Projects</h1><p>Your scripts, narrators and takes. Ready for the next chapter.</p></div>
-        <button className="primary" type="button" disabled={disabled} aria-expanded={creating}
+        <button ref={newProjectButton} className="primary" type="button" disabled={disabled} aria-expanded={creating}
           aria-controls="new-project-form" onClick={() => setCreating(value => !value)}>
           <Plus size={17} aria-hidden="true" /> New project
         </button>
@@ -35,7 +36,7 @@ export function ProjectLibrary({ projects, disabled, onOpen, onCreate }: Props) 
       }}>
         <label>Project name <input autoFocus name="project-name" maxLength={80} required placeholder="e.g. Monday Shorts" /></label>
         <button className="primary" disabled={disabled}>Create project</button>
-        <button type="button" onClick={() => setCreating(false)}>Cancel</button>
+        <button type="button" onClick={() => { setCreating(false); newProjectButton.current?.focus() }}>Cancel</button>
       </form>}
       <div className="project-list-heading"><h2>Your projects</h2><span>{projects.length} {projects.length === 1 ? 'project' : 'projects'} saved on this browser</span></div>
       {!projects.length && <p className="project-empty">Your next story starts here. Choose New project to begin.</p>}
