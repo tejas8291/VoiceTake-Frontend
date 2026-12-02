@@ -161,3 +161,7 @@ The Studio can suggest review of amounts, numeric dates/times, abbreviations, La
 ## Saved line versions
 
 Compare current and earlier recordings under **Line versions** in the active script line. Restore a preferred version into a new take without calling TTS or changing other lines. Original takes stay saved, fixed timing is respected, and WAV/MP3/SRT exports remain available. History follows retake ancestry rather than guessing line matches across separate full generations. See [line history usage and limits](docs/line-take-history.md).
+
+## Character voice profiles
+
+Save a named character's available local Hindi voice, delivery, speed, gain and pauses, then assign it to script lines. Reuse profiles across this browser's projects and explicitly apply changes to assigned lines without rewriting other projects or generated takes. Per-line overrides remain available. Profiles do not add new models or language support, and are not synced across devices. See [character profile usage and limits](docs/character-profiles.md).

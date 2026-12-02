@@ -16,7 +16,7 @@ export function detectLanguage(text: string): Language {
 export type Speed = 'slow' | 'normal' | 'fast'
 export type Speaker = 'narrator' | 'hindi-natural-female' | 'hindi-natural-male' | 'hindi-natural-male-psi'
 export type Scene = {
-  text: string; style: typeof styles[number]; pause_before_ms?: number; pause_after_ms?: number; speed?: Speed; speaker?: Speaker
+  text: string; character_id?: string | null; style: typeof styles[number]; pause_before_ms?: number; pause_after_ms?: number; speed?: Speed; speaker?: Speaker
   gain_db?: number; kind?: 'narration' | 'dialogue'
 }
 export type Take = {
