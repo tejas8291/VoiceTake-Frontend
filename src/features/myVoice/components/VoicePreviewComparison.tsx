@@ -21,12 +21,10 @@ export function VoicePreviewComparison({
   const [text, setText] = useState(previewTexts[profile.language])
   const [reviewAgain, setReviewAgain] = useState(false)
   const [heard, setHeard] = useState(false)
-  const [confirmed, setConfirmed] = useState(false)
   const reference = useRef<HTMLAudioElement>(null)
   const generated = useRef<HTMLAudioElement>(null)
   useEffect(() => {
     setHeard(false)
-    setConfirmed(false)
   }, [profile.preview?.id, profile.state])
   const hasPreview = Boolean(
     profile.preview && ['previewed', 'ready'].includes(profile.state)
@@ -134,27 +132,22 @@ export function VoicePreviewComparison({
               : 'Generate voice preview'}
           </button>
           {hasPreview && profile.preview && (
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={confirmed}
-                disabled={disabled || !heard}
-                onChange={(event) => setConfirmed(event.target.checked)}
-              />{' '}
-              I listened to the generated preview and want to use this voice.
-            </label>
-          )}
-          {hasPreview && profile.preview && (
             <button
               type="button"
               className="primary"
-              disabled={disabled || !heard || !confirmed || !configured}
+              disabled={disabled || !heard || !configured}
               onClick={onApprove}
             >
-              <Check size={16} /> Save to My voices
+              <Check size={16} /> Sounds like me — use in Studio
             </button>
           )}
         </>
+      )}
+      {hasPreview && !heard && profile.state !== 'ready' && (
+        <p className="voice-privacy-note">
+          Play the generated voice, then choose “Sounds like me” to save and
+          select it.
+        </p>
       )}
       {hasPreview && profile.preview && (
         <p className="voice-preview-metadata">

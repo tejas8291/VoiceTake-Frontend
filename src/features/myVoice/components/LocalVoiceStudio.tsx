@@ -295,6 +295,14 @@ export function LocalVoiceStudio({
                       })
                     )
                     onLibraryChange()
+                    onSelect({
+                      id: 'local_' + profile.id,
+                      name: profile.name,
+                      age: '',
+                      sound: 'My voice · Experimental',
+                      languages: ['hi', 'en', 'hinglish'],
+                      preview_url: `/api/local-voices/${profile.id}/files/preview.wav`,
+                    })
                   })
                 }
               />
