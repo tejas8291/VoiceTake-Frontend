@@ -155,16 +155,6 @@ export function LocalVoiceStudio({
       )}
       {library?.engine.enabled && (
         <>
-          {adding && library.profiles.length > 0 && (
-            <button
-              className="recording-existing-voices"
-              type="button"
-              disabled={blocked}
-              onClick={() => setAdding(false)}
-            >
-              View saved voices ({library.profiles.length})
-            </button>
-          )}
           {library.profiles.length > 0 && !adding && (
             <div
               className="my-voice-profile-list"
@@ -202,6 +192,8 @@ export function LocalVoiceStudio({
           )}
           {adding || !profile ? (
             <VoiceSampleRecorder
+              savedVoiceCount={library.profiles.length}
+              onViewSaved={() => setAdding(false)}
               disabled={blocked}
               onUpload={async (data) => {
                 await perform('Saving recording', async () => {

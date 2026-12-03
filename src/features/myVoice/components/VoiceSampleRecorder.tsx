@@ -16,8 +16,12 @@ import { MicrophoneWaveform } from './MicrophoneWaveform'
 export function VoiceSampleRecorder({
   disabled,
   onUpload,
+  savedVoiceCount = 0,
+  onViewSaved,
 }: {
   disabled: boolean
+  savedVoiceCount?: number
+  onViewSaved?: () => void
   onUpload: (data: FormData) => Promise<void>
 }) {
   const recording = useVoiceRecording()
@@ -53,32 +57,44 @@ export function VoiceSampleRecorder({
     >
       <div className="recording-workspace">
         <div className="recording-main">
-          <div
-            className="recording-source-switch"
-            aria-label="Recording source"
-          >
-            <button
-              type="button"
-              disabled={blocked}
-              aria-pressed={source === 'record'}
-              onClick={() => {
-                setSource('record')
-                recording.chooseFile()
-              }}
+          <div className="recording-toolbar">
+            <div
+              className="recording-source-switch"
+              aria-label="Recording source"
             >
-              <Mic2 size={15} /> Record my voice
-            </button>
-            <button
-              type="button"
-              disabled={blocked}
-              aria-pressed={source === 'upload'}
-              onClick={() => {
-                setSource('upload')
-                recording.chooseFile()
-              }}
-            >
-              <Upload size={15} /> Upload audio
-            </button>
+              <button
+                type="button"
+                disabled={blocked}
+                aria-pressed={source === 'record'}
+                onClick={() => {
+                  setSource('record')
+                  recording.chooseFile()
+                }}
+              >
+                <Mic2 size={15} /> Record my voice
+              </button>
+              <button
+                type="button"
+                disabled={blocked}
+                aria-pressed={source === 'upload'}
+                onClick={() => {
+                  setSource('upload')
+                  recording.chooseFile()
+                }}
+              >
+                <Upload size={15} /> Upload audio
+              </button>
+            </div>
+            {savedVoiceCount > 0 && (
+              <button
+                type="button"
+                className="recording-existing-voices"
+                disabled={blocked}
+                onClick={onViewSaved}
+              >
+                Saved voices ({savedVoiceCount})
+              </button>
+            )}
           </div>
           <div
             className="voice-listening-stage"

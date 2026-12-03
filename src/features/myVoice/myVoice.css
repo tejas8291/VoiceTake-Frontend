@@ -177,7 +177,7 @@
 .voice-orbit-art {
   position: relative;
   width: 220px;
-  height: 175px;
+  height: 135px;
   display: grid;
   place-items: center;
   flex: none;
@@ -782,8 +782,19 @@
   }
 }
 
-.recording-existing-voices {
-  justify-self: end;
-  font-size: 0.73rem;
+.recording-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
   margin-bottom: 0.75rem;
+}
+.recording-toolbar .recording-source-switch {
+  margin-bottom: 0;
+}
+.recording-existing-voices {
+  font-size: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  min-height: 32px;
 }
