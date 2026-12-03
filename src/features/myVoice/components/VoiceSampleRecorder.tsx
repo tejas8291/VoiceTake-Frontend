@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   Check,
@@ -6,6 +6,7 @@ import {
   Mic2,
   ShieldCheck,
   Square,
+  Trash2,
   Upload,
 } from 'lucide-react'
 import type { Language } from '../../../shared/types/voiceTake'
@@ -25,6 +26,9 @@ export function VoiceSampleRecorder({
   onUpload: (data: FormData) => Promise<void>
 }) {
   const recording = useVoiceRecording()
+  const referencePlayer = useRef<HTMLAudioElement>(null)
+  const uploadInput = useRef<HTMLInputElement>(null)
+  const recordButton = useRef<HTMLButtonElement>(null)
   const [language, setLanguage] = useState<Language>('hi')
   const [name, setName] = useState('')
   const [source, setSource] = useState<'record' | 'upload'>('record')
@@ -156,6 +160,7 @@ export function VoiceSampleRecorder({
                   <button
                     type="button"
                     className="record-start-button"
+                    ref={recordButton}
                     disabled={blocked}
                     onClick={() => void recording.start()}
                   >
@@ -171,6 +176,7 @@ export function VoiceSampleRecorder({
               <label className="voice-upload-field">
                 Choose your recording
                 <input
+                  ref={uploadInput}
                   type="file"
                   accept=".wav,.mp3,.m4a,.mp4,.webm,.ogg"
                   disabled={blocked}
@@ -196,10 +202,26 @@ export function VoiceSampleRecorder({
           )}
           {sampleUrl && (
             <div className="voice-reference-player">
-              <h3>
-                <Headphones size={17} /> Your take is ready to review
-              </h3>
+              <div className="recording-review-heading">
+                <h3><Headphones size={17} /> Your take is ready to review</h3>
+                <button
+                  type="button"
+                  className="discard-recording-button"
+                  disabled={blocked}
+                  onClick={() => {
+                    referencePlayer.current?.pause()
+                    recording.discard()
+                    setConsent(false)
+                    if (uploadInput.current) uploadInput.current.value = ''
+                    if (source === 'upload') uploadInput.current?.focus()
+                    else recordButton.current?.focus()
+                  }}
+                >
+                  <Trash2 size={16} /> Discard recording
+                </button>
+              </div>
               <audio
+                ref={referencePlayer}
                 aria-label="Unsaved reference recording"
                 src={sampleUrl}
                 controls
