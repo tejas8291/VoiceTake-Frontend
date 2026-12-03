@@ -81,7 +81,10 @@ export function VoiceSampleRecorder({
           }}
         />
       ) : (
-        <div className="recording-workspace" data-guide-open={guideOpen}>
+        <div
+          className="recording-workspace"
+          data-guide-open={source === 'record' && guideOpen}
+        >
           <div className="recording-main">
             <div className="recording-toolbar">
               <div
@@ -105,6 +108,7 @@ export function VoiceSampleRecorder({
                   aria-pressed={source === 'upload'}
                   onClick={() => {
                     setSource('upload')
+                    setGuideOpen(false)
                     recording.chooseFile()
                   }}
                 >
@@ -155,7 +159,9 @@ export function VoiceSampleRecorder({
               <p className="recording-stage-hint">
                 {recording.recording
                   ? 'Speak naturally. Let the words flow.'
-                  : 'A quiet room. Your normal voice. One clean take.'}
+                  : source === 'upload'
+                    ? 'Use clean solo speech, without music or background voices.'
+                    : 'A quiet room. Your normal voice. One clean take.'}
               </p>
               <MicrophoneWaveform stream={recording.stream} />
               {source === 'record' ? (
@@ -210,14 +216,16 @@ export function VoiceSampleRecorder({
                   <small>30–120 seconds · maximum 15 MB</small>
                 </label>
               )}
-              <button
-                type="button"
-                className="recording-guide-toggle"
-                aria-expanded={guideOpen}
-                onClick={() => setGuideOpen(!guideOpen)}
-              >
-                {guideOpen ? 'Hide reading guide' : 'Need something to read?'}
-              </button>
+              {source === 'record' && (
+                <button
+                  type="button"
+                  className="recording-guide-toggle"
+                  aria-expanded={guideOpen}
+                  onClick={() => setGuideOpen(!guideOpen)}
+                >
+                  {guideOpen ? 'Hide reading guide' : 'Need something to read?'}
+                </button>
+              )}
               <div className="recording-stage-bottom">
                 <span>
                   <ShieldCheck size={13} /> Local recording
@@ -231,53 +239,55 @@ export function VoiceSampleRecorder({
               </p>
             )}
           </div>
-          <aside
-            hidden={!guideOpen}
-            className="recording-script-panel"
-            aria-label="Recording guide and details"
-          >
-            <div className="recording-guide-heading">
-              <span>MAKE IT SOUND LIKE YOU</span>
-              <h3>
-                Take a breath.
-                <br />
-                Tell a little story.
-              </h3>
-              <p>
-                Read the guide in your normal voice, or speak freely for at
-                least 30 seconds.
-              </p>
-            </div>
-            <label>
-              Recording language
-              <select
-                value={language}
-                disabled={blocked}
-                onChange={(event) =>
-                  setLanguage(event.target.value as Language)
-                }
-              >
-                <option value="hi">Hindi</option>
-                <option value="en">English</option>
-                <option value="hinglish">Hinglish</option>
-              </select>
-            </label>
-            <div className="voice-reading-guide">
-              <p lang={language === 'en' ? 'en' : 'hi'}>
-                {recordingGuides[language]}
-              </p>
-            </div>
-            <div className="recording-guidance">
-              <strong>
-                <Check size={15} /> A clean recording goes a long way.
-              </strong>
-              <p>
-                Switch off music and noisy fans. Keep other voices out.
-                Background noise can reduce similarity; you do not need to shout
-                or perform every emotion.
-              </p>
-            </div>
-          </aside>
+          {source === 'record' && (
+            <aside
+              hidden={!guideOpen}
+              className="recording-script-panel"
+              aria-label="Recording guide and details"
+            >
+              <div className="recording-guide-heading">
+                <span>MAKE IT SOUND LIKE YOU</span>
+                <h3>
+                  Take a breath.
+                  <br />
+                  Tell a little story.
+                </h3>
+                <p>
+                  Read the guide in your normal voice, or speak freely for at
+                  least 30 seconds.
+                </p>
+              </div>
+              <label>
+                Recording language
+                <select
+                  value={language}
+                  disabled={blocked}
+                  onChange={(event) =>
+                    setLanguage(event.target.value as Language)
+                  }
+                >
+                  <option value="hi">Hindi</option>
+                  <option value="en">English</option>
+                  <option value="hinglish">Hinglish</option>
+                </select>
+              </label>
+              <div className="voice-reading-guide">
+                <p lang={language === 'en' ? 'en' : 'hi'}>
+                  {recordingGuides[language]}
+                </p>
+              </div>
+              <div className="recording-guidance">
+                <strong>
+                  <Check size={15} /> A clean recording goes a long way.
+                </strong>
+                <p>
+                  Switch off music and noisy fans. Keep other voices out.
+                  Background noise can reduce similarity; you do not need to
+                  shout or perform every emotion.
+                </p>
+              </div>
+            </aside>
+          )}
         </div>
       )}
     </form>
