@@ -10,6 +10,8 @@ import { loadProjects, newProject } from '../features/projects/projectStorage'
 import type { Project } from '../features/projects/projectStorage'
 import { useDraftSave } from '../features/projects/hooks/useDraftSave'
 import { useGenerationJob } from '../features/generation/hooks/useGenerationJob'
+import { VoiceRecordingDialog } from '../features/myVoice/components/VoiceRecordingDialog'
+import { LocalVoiceStudio } from '../features/myVoice/components/LocalVoiceStudio'
 import { VoiceProfile } from '../features/voices/components/VoiceProfile'
 import { characterCount, scriptIssues, scriptLimits, splitStory } from '../features/studio/scriptSegments'
 import { VoicePicker } from '../features/voices/components/VoicePicker'
@@ -71,6 +73,8 @@ export function VoiceTakeApp() {
   const renderingTake = renderingNarration || busy === 'Rendering line'
   const [error, setError] = useState('')
   const [renaming, setRenaming] = useState(false)
+  const [recordingDialogOpen, setRecordingDialogOpen] = useState(false)
+  const [localVoiceRevision, setLocalVoiceRevision] = useState(0)
   const [voiceTab, setVoiceTab] = useState<'browse' | 'mine'>('browse')
   const [pasteOpen, setPasteOpen] = useState(false)
   const [pastedScript, setPastedScript] = useState('')
@@ -327,13 +331,20 @@ export function VoiceTakeApp() {
     })
   }
 
-  const voicePicker = <VoicePicker compact={path === '/studio'} status={status} language={language}
+  const voicePicker = <VoicePicker catalogRevision={localVoiceRevision} compact={path === '/studio'} status={status} language={language}
     resolvedLanguage={resolvedLanguage} hasScript={Boolean(script.trim())} onLanguageChange={value => updateProject({ language: value })}
     selected={narratorVoice} onSelect={setNarratorVoice} disabled={Boolean(busy)} />
 
   return (
     <SiteFrame path={path} navigate={navigate}>
-        {path === '/' && <HomePage navigate={navigate} />}
+        {recordingDialogOpen && <VoiceRecordingDialog disabled={Boolean(busy)} onClose={() => setRecordingDialogOpen(false)}
+          onSelect={voice => { setNarratorVoice(voice); setRecordingDialogOpen(false); navigate('/studio') }}
+          onLibraryChange={deletedId => {
+            setLocalVoiceRevision(value => value+1)
+            if (deletedId) setProjects(current => ({ ...current, items: current.items.map(item => item.voice?.id === deletedId ? { ...item, voice: undefined } : item), voicePresets: current.voicePresets?.filter(voice => voice.id !== deletedId) }))
+          }} />}
+
+        {path === '/' && <HomePage navigate={navigate} onRecordVoice={() => setRecordingDialogOpen(true)} />}
         {path === '/help' && <HelpPage navigate={navigate} />}
         {path === '/projects' && <ProjectLibrary projects={projects.items} disabled={Boolean(busy)}
           onOpen={openProject} onCreate={createProject} />}
@@ -385,7 +396,10 @@ export function VoiceTakeApp() {
                 onClick={() => setVoiceTab('mine')}>My voice</button>
             </div>
             <div id="voice-library-panel" role="tabpanel" aria-labelledby={voiceTab === 'browse' ? 'browse-voices-tab' : 'my-voice-tab'}>
-              {voiceTab === 'browse' ? voicePicker : <VoiceProfile status={status} disabled={Boolean(busy)} navigate={navigate}
+              {voiceTab === 'browse' ? voicePicker : status?.provider !== 'elevenlabs' ? <LocalVoiceStudio disabled={Boolean(busy)} onSelect={voice => { setNarratorVoice(voice); navigate('/studio') }} onLibraryChange={deletedId => {
+                setLocalVoiceRevision(value => value+1)
+                if (deletedId) setProjects(current => ({ ...current, items: current.items.map(item => item.voice?.id === deletedId ? { ...item, voice: undefined } : item), voicePresets: current.voicePresets?.filter(voice => voice.id !== deletedId) }))
+              }} /> : <VoiceProfile status={status} disabled={Boolean(busy)} navigate={navigate}
                 createVoice={createVoice} deleteVoice={deleteVoice} />}
             </div>
           </div>

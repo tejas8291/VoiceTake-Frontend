@@ -15,6 +15,7 @@ type Props = {
   onSelect: (voice: Voice | undefined) => void
   disabled: boolean
   compact?: boolean
+  catalogRevision?: number
 }
 
 const filters = [
@@ -35,7 +36,7 @@ function matchesVoice(voice: Voice, filter: VoiceFilter) {
   return voice.sound === filter
 }
 
-export function VoicePicker({ status, language, resolvedLanguage, hasScript, onLanguageChange, selected, onSelect, disabled, compact = false }: Props) {
+export function VoicePicker({ status, language, resolvedLanguage, hasScript, onLanguageChange, selected, onSelect, disabled, compact = false, catalogRevision = 0 }: Props) {
   const [expanded, setExpanded] = useState(false)
   const [filter, setFilter] = useState<VoiceFilter>('all')
   const [catalog, setCatalog] = useState<VoiceCatalog>()
@@ -66,7 +67,7 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
         if (!controller.signal.aborted) setLoading(false)
       })
     return () => controller.abort()
-  }, [engine])
+  }, [engine, catalogRevision])
 
   const accountVoices: Voice[] = []
   if (engine === 'elevenlabs' && privateName) {
