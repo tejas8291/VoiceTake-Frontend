@@ -11,7 +11,8 @@ src/
     studio/               Script segmentation, delivery settings, editor, takes and player
     generation/           Job polling, recovery and progress components
     projects/             Project list, browser persistence and draft-save hook
-    voices/               Voice selection and own-voice recording/upload UI
+    voices/               Voice selection and existing hosted voice UI
+    myVoice/              Local recording dialog, input hook, waveform and reviewed profiles
     characters/           Character profile rules and editing UI
     pronunciation/        Risk detection, dictionary editor and preview UI
   shared/

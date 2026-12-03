@@ -1,0 +1,789 @@
+/* My Voice owns its recording and comparison surfaces. Existing Studio styles stay unchanged. */
+.local-voice-studio {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+}
+.my-voice-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.my-voice-heading h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.35;
+}
+.my-voice-heading p,
+.my-voice-profile-title p {
+  margin: 0.35rem 0;
+}
+.my-voice-label {
+  font-size: 0.67rem;
+  letter-spacing: 0.15em;
+  color: #59715d;
+}
+.local-engine-status {
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.65rem;
+  background: #eff3e9;
+  color: #5a6c53;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0.75rem 0 1rem;
+}
+.voice-privacy-note {
+  display: block;
+  color: #59665b;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  margin: 0.85rem 0;
+}
+.my-voice-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.my-voice-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  color: #7b8375;
+  border-bottom: 1px solid #e0e4d9;
+  padding: 0 0 0.85rem;
+}
+.my-voice-steps li span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  background: #e9ede3;
+  font-size: 0.68rem;
+  flex: none;
+}
+.my-voice-steps li[aria-current='step'] {
+  color: #254c36;
+  border-color: #729567;
+  font-weight: 650;
+}
+.my-voice-steps li[aria-current='step'] span {
+  background: #284f3a;
+  color: #f6efd7;
+}
+.voice-record-form,
+.voice-preview-comparison {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.recording-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.recording-main {
+  min-width: 0;
+}
+.recording-source-switch {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  background: #e9ede3;
+  border-radius: 0.65rem;
+  padding: 0.25rem;
+  width: fit-content;
+}
+.recording-source-switch button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.78rem;
+  color: #68775e;
+  min-height: 36px;
+}
+.recording-source-switch button[aria-pressed='true'] {
+  background: #fffef8;
+  color: #254b35;
+  box-shadow: 0 2px 5px #1835210b;
+}
+.voice-listening-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  color: #faf4df;
+  background: radial-gradient(
+    ellipse at 48% 28%,
+    #385d47 0%,
+    #183d2e 48%,
+    #0c2c22 100%
+  );
+  text-align: center;
+}
+.voice-listening-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 59px,
+    #f5e5a903 60px
+  );
+}
+.recording-stage-top,
+.recording-stage-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: 100%;
+  font-size: 0.55rem;
+  letter-spacing: 0.09em;
+  color: #c5d1b4;
+}
+.recording-live-state {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.recording-live-state i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #89967d;
+}
+.voice-listening-stage[data-recording='true'] .recording-live-state i {
+  background: #c7e39b;
+  box-shadow: 0 0 8px #d7f3b1;
+}
+.voice-orbit-art {
+  position: relative;
+  width: 220px;
+  height: 175px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.voice-orbit-ring {
+  position: absolute;
+  border: 1px solid #dbe2b026;
+  border-radius: 50%;
+  width: 155px;
+  height: 155px;
+}
+.voice-orbit-ring.ring-two {
+  width: 196px;
+  height: 140px;
+  transform: rotate(-24deg);
+  border-color: #e8d7a34d;
+}
+.voice-orbit-ring.ring-three {
+  width: 205px;
+  height: 105px;
+  transform: rotate(30deg);
+  border-color: #b8d8bd30;
+}
+.voice-mic-orb {
+  display: grid;
+  place-items: center;
+  width: 103px;
+  height: 103px;
+  border-radius: 50%;
+  color: #f0e3b9;
+  background: radial-gradient(circle at 35% 25%, #6a8965, #315c41 65%, #1e4934);
+  border: 1px solid #d9d8ac65;
+  box-shadow:
+    inset 0 1px 12px #fff2bd15,
+    0 12px 40px #071e1766;
+}
+.voice-listening-stage[data-recording='true'] .voice-orbit-ring {
+  animation: voice-live-ripple 2.5s ease-in-out infinite alternate;
+}
+@keyframes voice-live-ripple {
+  to {
+    opacity: 0.4;
+    scale: 1.1;
+  }
+}
+.recording-stage-title {
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.recording-stage-hint {
+  margin: 0.45rem 0 0;
+  color: #bdccaf;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.microphone-waveform {
+  display: block;
+  width: min(100%, 480px);
+  height: 35px;
+  margin: 0.25rem 0;
+}
+.voice-listening-stage[data-recording='true'] .microphone-waveform {
+  height: 55px;
+}
+.recording-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.25rem 0 1rem;
+}
+.recording-clock strong {
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #f2e7c5;
+}
+.recording-clock span {
+  font-size: 0.68rem;
+  color: #b9c9ad;
+}
+.voice-listening-stage .record-start-button,
+.voice-listening-stage .voice-stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #f4ead0;
+  color: #244936;
+  border: 1px solid #f4ead0;
+  border-radius: 3rem;
+  padding: 0.6rem 1.15rem 0.6rem 0.6rem;
+  min-height: 46px;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.record-start-button > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #dfd9be;
+  border-radius: 50%;
+}
+.recording-stage-bottom {
+  padding-top: 1.4rem;
+  margin-top: 0.25rem;
+  font-size: 0.57rem;
+  letter-spacing: 0;
+}
+.recording-stage-bottom > span {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+.recording-script-panel {
+  grid-area: auto;
+  display: block;
+  padding: 0.3rem 0 0;
+  background: transparent;
+  border: 0;
+  padding-top: 0.3rem;
+  min-width: 0;
+}
+.recording-guide-heading > span {
+  font-size: 0.57rem;
+  letter-spacing: 0.13em;
+  color: #7d846d;
+}
+.recording-guide-heading h3 {
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 0.65rem 0;
+  color: #2d4533;
+}
+.recording-guide-heading > p {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #74806c;
+  margin-bottom: 1rem;
+}
+.local-voice-studio label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+.local-voice-studio label.check {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.65;
+  font-size: 0.73rem;
+  color: #68725e;
+}
+.local-voice-studio label.check input {
+  flex: none;
+  margin-top: 0.25rem;
+}
+.local-voice-studio input:not([type='checkbox']),
+.local-voice-studio select,
+.local-voice-studio textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+}
+.local-voice-studio textarea {
+  line-height: 1.8;
+  resize: vertical;
+}
+.recording-script-panel select {
+  background: #fdfcf5;
+}
+.voice-reading-guide {
+  border: 1px solid #e2e3d4;
+  background: #fffef8;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  margin: 0.85rem 0;
+  max-height: 205px;
+  overflow: auto;
+}
+.voice-reading-guide p {
+  line-height: 1.95;
+  font-size: 0.9rem;
+  color: #65705b;
+  margin: 0;
+}
+.recording-guidance {
+  padding: 0.25rem 0;
+}
+.recording-guidance strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #4f6845;
+  font-size: 0.74rem;
+}
+.recording-guidance p {
+  margin: 0.5rem 0 0;
+  color: #7b826c;
+  font-size: 0.73rem;
+  line-height: 1.75;
+}
+.recording-save-area {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1.4fr) auto;
+  gap: 1.25rem;
+  align-items: end;
+  border-top: 1px solid #dfe3d5;
+  padding-top: 1.1rem;
+}
+.recording-save-area .primary {
+  min-height: 43px;
+  font-size: 0.77rem;
+}
+.voice-reference-player {
+  padding: 1rem 0 0;
+}
+.voice-reference-player h3 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.voice-reference-player audio,
+.voice-ab-players audio {
+  display: block;
+  width: 100%;
+  margin-top: 0.65rem;
+}
+.voice-ab-players {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.voice-ab-players > div {
+  border: 1px solid #d9dfd3;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  min-width: 0;
+}
+.voice-preview-empty {
+  font-size: 0.9rem;
+  color: #687568;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+}
+.voice-preview-metadata {
+  color: #64705f;
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+.voice-render-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  background: #edf3e9;
+  border: 1px solid #cfddc8;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  margin: 1rem 0;
+}
+.voice-render-status p {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.voice-loading-spinner {
+  flex: none;
+  animation: voice-spinner 1s linear infinite;
+}
+@keyframes voice-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.my-voice-profile-list {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin: 1.4rem 0;
+}
+.my-voice-profile-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.75rem 1rem;
+}
+.my-voice-profile-list button span {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.my-voice-profile-list button[aria-pressed='true'] {
+  background: #e8f0e3;
+  border-color: #7b9572;
+  color: #244b32;
+}
+.my-voice-profile-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.my-voice-profile-title h3 {
+  margin: 0;
+}
+.my-voice-profile-title p {
+  color: #64705f;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.my-voice-review {
+  display: grid;
+  gap: 1rem;
+}
+.recording-quality-warning {
+  padding: 0.75rem 1rem;
+  background: #f9f0d9;
+  color: #665124;
+  border-radius: 0.65rem;
+  line-height: 1.65;
+}
+.voice-upload-field {
+  padding: 1rem;
+  border: 1px dashed #bbcba0;
+  border-radius: 0.8rem;
+  color: #f1ead1;
+  gap: 0.7rem !important;
+  margin: 1rem 0;
+}
+.voice-upload-field input {
+  color: #e3e8d2;
+  max-width: 100%;
+}
+.home-record-voice {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 1.5rem auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 1.5rem 1.7rem;
+  box-sizing: border-box;
+  background: linear-gradient(115deg, #edf0e3, #e2ead7);
+  border: 1px solid #d9e2cf;
+  border-radius: 1rem;
+}
+.home-record-voice h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+}
+.home-record-voice p {
+  margin: 0;
+  line-height: 1.6;
+  color: #586b57;
+  max-width: 58ch;
+}
+.home-record-voice button {
+  flex-shrink: 0;
+  border-radius: 3rem;
+  padding: 0.9rem 1.4rem;
+  box-shadow: 0 5px 15px #345b3820;
+}
+.voice-recording-dialog {
+  border: 1px solid #ffffff30;
+  border-radius: 1.4rem;
+  padding: 0;
+  width: min(1080px, calc(100% - 2rem));
+  max-width: 1080px;
+  max-height: calc(100dvh - 3rem);
+  overflow: auto;
+  background: #f6f5eb;
+  color: #293f2d;
+  box-shadow: 0 30px 100px #0b231a60;
+}
+.voice-recording-dialog::backdrop {
+  background: #12271ed1;
+  backdrop-filter: blur(10px);
+}
+.record-dialog-header {
+  position: relative;
+  padding: 1.3rem 2rem 1.5rem;
+  background: radial-gradient(ellipse at 90% 60%, #45654a, #183d2d 70%);
+  color: #f5ebd2;
+  overflow: hidden;
+}
+.record-dialog-header::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: 60px;
+  width: 370px;
+  height: 180px;
+  border: 1px solid #d7d59d36;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+.record-dialog-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.record-dialog-brand > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: #ffffff12;
+  border-radius: 8px;
+}
+.record-dialog-brand small {
+  font-size: 0.51rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  border-left: 1px solid #b9c2a84f;
+  margin-left: 0.3rem;
+  padding-left: 0.7rem;
+  color: #c5cdae;
+}
+.record-dialog-close {
+  position: absolute;
+  right: 1.3rem;
+  top: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #c0ceb440;
+  border-radius: 50%;
+  color: #efe7cc;
+  background: transparent;
+  z-index: 1;
+}
+.record-dialog-close:hover {
+  color: #fff6df;
+  background: #ffffff12;
+}
+.record-dialog-intro {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0 2rem;
+  align-items: end;
+  margin-top: 1.2rem;
+}
+.record-dialog-eyebrow {
+  grid-column: 1 / -1;
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.17em;
+  color: #d3d0a2;
+  margin-bottom: 0.6rem;
+}
+.record-dialog-intro h2 {
+  display: block;
+  font-family: Manrope, Inter, sans-serif;
+  color: #f6ecd3;
+  font-size: 1.9rem;
+  line-height: 1.22;
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.record-dialog-intro h2 em {
+  font-family: Georgia, serif;
+  color: #e0d8a5;
+  font-weight: 400;
+}
+.record-dialog-intro p {
+  position: static;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #c4d0b5;
+  line-height: 1.8;
+  max-width: 35ch;
+}
+.record-dialog-private {
+  position: absolute;
+  right: 4.7rem;
+  top: 1.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  color: #d6d9ba;
+}
+.local-voice-dialog-content {
+  padding: 1.4rem 2rem;
+}
+.record-dialog-footer {
+  border-top: 1px solid #dfe3d5;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  font-size: 0.68rem;
+  color: #7b836c;
+}
+@media (max-width: 800px) {
+  .record-dialog-intro {
+    display: block;
+  }
+  .recording-workspace {
+    gap: 1rem;
+  }
+  .recording-save-area {
+    grid-template-columns: 1fr 1fr;
+  }
+  .recording-save-area .primary {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .record-dialog-intro p {
+    position: static;
+    margin: 0.8rem 0 0;
+    font-size: 0.75rem;
+  }
+  .record-dialog-intro p br {
+    display: none;
+  }
+  .record-dialog-private {
+    right: 2rem;
+    top: 1.7rem;
+  }
+}
+@media (max-width: 640px) {
+  .recording-workspace,
+  .voice-ab-players,
+  .recording-save-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recording-save-area .primary {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+  .home-record-voice {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.2rem;
+  }
+  .home-record-voice button {
+    width: 100%;
+  }
+  .voice-recording-dialog {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .record-dialog-header {
+    padding: 1.2rem;
+  }
+  .record-dialog-intro h2 {
+    font-size: 1.65rem;
+  }
+  .record-dialog-private {
+    position: static;
+    margin-top: 1rem;
+  }
+  .local-voice-dialog-content {
+    padding: 1.15rem;
+  }
+  .my-voice-steps {
+    gap: 0.5rem;
+  }
+  .my-voice-steps li {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.63rem;
+    gap: 0.5rem;
+    line-height: 1.4;
+  }
+  .recording-script-panel {
+    padding-top: 0.6rem;
+  }
+  .voice-reading-guide {
+    max-height: 260px;
+  }
+  .my-voice-profile-list button {
+    flex: 1 1 140px;
+  }
+  .local-voice-studio .primary {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-loading-spinner,
+  .voice-listening-stage[data-recording='true'] .voice-orbit-ring {
+    animation: none;
+  }
+}
+
+.recording-existing-voices {
+  justify-self: end;
+  font-size: 0.73rem;
+  margin-bottom: 0.75rem;
+}

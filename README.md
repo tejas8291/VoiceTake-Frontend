@@ -169,3 +169,9 @@ Save a named character's available local Hindi voice, delivery, speed, gain and 
 ## Code organization
 
 [Architecture guide](docs/architecture.md) describes folder responsibilities, dependency rules, validation commands and remaining limitations.
+
+## Experimental local My Voice
+
+Home → **Record your voice** opens a dedicated recording room. Record/upload a clean sample, compare a real generated preview, explicitly approve it, then select the saved voice in Studio. Existing Kokoro narrators remain available.
+
+Set up the optional model in the separate backend repository using its `docs/local-voice-cloning.md`. Weights and personal recordings are not included in Git. See [frontend architecture](docs/architecture.md) for the isolated feature modules.
