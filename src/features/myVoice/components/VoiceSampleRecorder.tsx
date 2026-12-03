@@ -89,7 +89,7 @@ export function VoiceSampleRecorder({
               <button
                 type="button"
                 className="recording-existing-voices"
-                disabled={blocked}
+                disabled={recording.recording || recording.opening}
                 onClick={onViewSaved}
               >
                 Saved voices ({savedVoiceCount})

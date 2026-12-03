@@ -138,6 +138,18 @@ export function LocalVoiceStudio({
           </button>
         </div>
       )}
+      {hasPending && !busy && (
+        <p className="voice-render-status" role="status">
+          A saved voice preview is still generating. Open Saved voices to check
+          it; CPU generation can take several minutes.
+        </p>
+      )}
+      {disabled && !busy && !hasPending && (
+        <p className="voice-render-status" role="status">
+          Another Studio operation is running. Recording controls will become
+          available when it finishes.
+        </p>
+      )}
       {busy && (
         <div className="voice-render-status" role="status">
           <LoaderCircle className="voice-loading-spinner" size={20} />
