@@ -17,12 +17,22 @@ export function VoicePreviewComparison({
   onPreview: (text: string, language: Language) => void
   onApprove: () => void
 }) {
-  const [language, setLanguage] = useState<Language>(profile.language)
-  const [text, setText] = useState(previewTexts[profile.language])
+  const [language, setLanguage] = useState<Language>(
+    profile.preview?.language ?? profile.language
+  )
+  const [text, setText] = useState(
+    profile.preview?.text ?? previewTexts[profile.language]
+  )
   const [reviewAgain, setReviewAgain] = useState(false)
   const [heard, setHeard] = useState(false)
   const reference = useRef<HTMLAudioElement>(null)
   const generated = useRef<HTMLAudioElement>(null)
+  useEffect(() => {
+    if (profile.preview) {
+      setLanguage(profile.preview.language)
+      setText(profile.preview.text)
+    }
+  }, [profile.preview?.id])
   useEffect(() => {
     setHeard(false)
   }, [profile.preview?.id, profile.state])
