@@ -136,6 +136,12 @@ export function useVoiceRecording() {
     file,
     error,
     chooseFile,
+    discard: () => {
+      if (openingRef.current || recorder.current?.state === 'recording') return
+      setFile(undefined)
+      setSeconds(0)
+      setError('')
+    },
     start,
     stop: () => {
       if (recorder.current?.state === 'recording') recorder.current.stop()

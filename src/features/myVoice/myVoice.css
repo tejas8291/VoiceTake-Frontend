@@ -786,3 +786,8 @@
 .voice-recording-dialog .voice-listening-stage button:is(.record-start-button, .voice-stop):disabled {
   opacity: .6;
 }
+
+.recording-review-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.recording-review-heading h3 { margin: 0; }
+.recording-review-heading .discard-recording-button { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .75rem; min-height: 44px; font-size: .75rem; color: #873c30; background: #fffaf2; border-color: #d9c5b5; }
+.recording-review-heading .discard-recording-button:hover:not(:disabled) { background: #f6e7dd; border-color: #bf9481; color: #703024; }
