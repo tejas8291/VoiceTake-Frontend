@@ -100,11 +100,7 @@ export function LocalVoiceStudio({
             <li
               key={label}
               aria-current={
-                (profile?.state === 'ready'
-                  ? 2
-                  : profile && !adding
-                    ? 1
-                    : 0) === index
+                (adding || !profile ? 0 : profile.state === 'ready' ? 2 : 1) === index
                   ? 'step'
                   : undefined
               }
@@ -115,7 +111,7 @@ export function LocalVoiceStudio({
           )
         )}
       </ol>
-      {library && (
+      {library && (presentation === 'page' || !library.engine.configured) && (
         <p className="local-engine-status" role="status">
           {library.engine.message}
         </p>

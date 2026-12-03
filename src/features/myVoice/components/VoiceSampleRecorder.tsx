@@ -30,6 +30,7 @@ export function VoiceSampleRecorder({
   const [source, setSource] = useState<'record' | 'upload'>('record')
   const [sampleUrl, setSampleUrl] = useState('')
   const [consent, setConsent] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   useEffect(() => {
     if (!recording.file) {
       setSampleUrl('')
@@ -55,7 +56,7 @@ export function VoiceSampleRecorder({
         void onUpload(data)
       }}
     >
-      <div className="recording-workspace">
+      <div className="recording-workspace" data-guide-open={guideOpen}>
         <div className="recording-main">
           <div className="recording-toolbar">
             <div
@@ -104,7 +105,7 @@ export function VoiceSampleRecorder({
               <span className="recording-live-state">
                 <i />
                 {recording.recording
-                  ? 'MICROPHONE LIVE'
+                  ? 'LISTENING TO YOUR VOICE'
                   : 'YOUR PERSONAL RECORDING ROOM'}
               </span>
               <span>01 / 03</span>
@@ -124,7 +125,7 @@ export function VoiceSampleRecorder({
                   ? 'Opening your microphone…'
                   : source === 'upload'
                     ? 'Bring your voice along.'
-                    : 'Every story starts with you.'}
+                    : 'Let’s hear your voice.'}
             </strong>
             <p className="recording-stage-hint">
               {recording.recording
@@ -180,6 +181,7 @@ export function VoiceSampleRecorder({
                 <small>30–120 seconds · maximum 15 MB</small>
               </label>
             )}
+            <button type="button" className="recording-guide-toggle" aria-expanded={guideOpen} onClick={() => setGuideOpen(!guideOpen)}>{guideOpen ? "Hide reading guide" : "Need something to read?"}</button>
             <div className="recording-stage-bottom">
               <span>
                 <ShieldCheck size={13} /> Local recording
@@ -207,6 +209,7 @@ export function VoiceSampleRecorder({
           )}
         </div>
         <aside
+          hidden={!guideOpen}
           className="recording-script-panel"
           aria-label="Recording guide and details"
         >
@@ -251,7 +254,7 @@ export function VoiceSampleRecorder({
           </div>
         </aside>
       </div>
-      <div className="recording-save-area">
+      {sampleUrl && <div className="recording-save-area">
         <label className="recording-name-field">
           Give this voice a name
           <input
@@ -280,7 +283,7 @@ export function VoiceSampleRecorder({
         >
           Check recording <ArrowRight size={16} />
         </button>
-      </div>
+      </div>}
     </form>
   )
 }
