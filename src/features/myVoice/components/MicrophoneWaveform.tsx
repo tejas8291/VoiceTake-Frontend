@@ -20,22 +20,31 @@ export function MicrophoneWaveform({ stream }: { stream?: MediaStream }) {
     let frame = 0
     let disposed = false
     let smoothedLevel = 0
+    const barHeights = new Float32Array(48)
+    let previousTime = performance.now()
     void context.resume().catch(() => undefined)
     const draw = () => {
       if (disposed) return
+      const now = performance.now()
+      const elapsed = Math.min(100, now - previousTime)
+      previousTime = now
       analyser.getByteTimeDomainData(values)
       paint.clearRect(0, 0, element.width, element.height)
       let energy = 0
       for (const value of values) energy += ((value - 128) / 128) ** 2
       const level = Math.min(1, Math.sqrt(energy / values.length) * 5)
-      smoothedLevel += (level - smoothedLevel) * 0.2
+      const response = 1 - Math.exp(-elapsed / (level > smoothedLevel ? 90 : 240))
+      smoothedLevel += (level - smoothedLevel) * response
       stage?.style.setProperty('--mic-level', smoothedLevel.toFixed(3))
       paint.fillStyle = '#54795d'
       for (let bar = 0; bar < 48; bar++) {
         const chunk = values.subarray(bar * 20, bar * 20 + 20)
-        const peak =
-          Math.max(...chunk.map((value) => Math.abs(value - 128))) / 128
-        const height = Math.max(3, peak * 115)
+        let barEnergy = 0
+        for (const value of chunk) barEnergy += ((value - 128) / 128) ** 2
+        const target = Math.min(100, Math.sqrt(barEnergy / chunk.length) * 260)
+        const response = 1 - Math.exp(-elapsed / (target > barHeights[bar] ? 65 : 180))
+        barHeights[bar] += (target - barHeights[bar]) * response
+        const height = Math.max(3, barHeights[bar])
         paint.fillRect(bar * 10 + 3, (120 - height) / 2, 4, height)
       }
       frame = requestAnimationFrame(draw)

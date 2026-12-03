@@ -214,9 +214,7 @@
     inset 0 1px 12px #fff2bd15,
     0 12px 40px #071e1766;
 }
-.voice-listening-stage[data-recording='true'] .voice-orbit-ring {
-  animation: voice-live-ripple 2.5s ease-in-out infinite alternate;
-}
+
 @keyframes voice-live-ripple {
   to {
     opacity: 0.4;
@@ -241,9 +239,7 @@
   height: 35px;
   margin: 0.25rem 0;
 }
-.voice-listening-stage[data-recording='true'] .microphone-waveform {
-  height: 55px;
-}
+
 .recording-clock {
   display: flex;
   flex-direction: column;
@@ -576,10 +572,10 @@
 .voice-recording-dialog .recording-stage-top { justify-content: center; color: #708569; }
 .voice-recording-dialog .recording-stage-top > span:last-child { display: none; }
 .voice-recording-dialog .voice-orbit-art { width: 260px; height: 210px; }
-.voice-recording-dialog .voice-mic-orb { width: 120px; height: 120px; color: #f6f0d9; background: radial-gradient(circle at 32% 25%, #8ca57a, #4c7351 60%, #31583d); box-shadow: 0 0 calc(35px + var(--mic-level,0) * 70px) #83a97850, inset 0 1px 10px #fffbdf50; transform: scale(calc(1 + var(--mic-level,0) * .15)); }
-.voice-recording-dialog .voice-orbit-ring { width: 180px; height: 180px; border-color: #8fac7d50; transform: scale(calc(1 + var(--mic-level,0) * .3)); animation: none; }
-.voice-recording-dialog .voice-orbit-ring.ring-two { width: 225px; height: 190px; border-color: #bdad7c50; transform: rotate(-25deg) scale(calc(1 + var(--mic-level,0) * .25)); }
-.voice-recording-dialog .voice-orbit-ring.ring-three { width: 245px; height: 155px; border-color: #a7bd9a50; transform: rotate(28deg) scale(calc(1 + var(--mic-level,0) * .35)); }
+.voice-recording-dialog .voice-mic-orb { width: 120px; height: 120px; color: #f6f0d9; background: radial-gradient(circle at 32% 25%, #8ca57a, #4c7351 60%, #31583d); box-shadow: 0 0 calc(35px + var(--mic-level,0) * 70px) #83a97850, inset 0 1px 10px #fffbdf50; transform: scale(calc(1 + var(--mic-level,0) * .08)); }
+.voice-recording-dialog .voice-orbit-ring { width: 180px; height: 180px; border-color: #8fac7d50; transform: scale(calc(1 + var(--mic-level,0) * .15)); animation: none; }
+.voice-recording-dialog .voice-orbit-ring.ring-two { width: 225px; height: 190px; border-color: #bdad7c50; transform: rotate(-25deg) scale(calc(1 + var(--mic-level,0) * .12)); }
+.voice-recording-dialog .voice-orbit-ring.ring-three { width: 245px; height: 155px; border-color: #a7bd9a50; transform: rotate(28deg) scale(calc(1 + var(--mic-level,0) * .155)); }
 .voice-recording-dialog .recording-stage-title { font-size: 1.5rem; font-weight: 500; }
 .voice-recording-dialog .recording-stage-hint,
 .voice-recording-dialog .recording-clock span { color: #7a8b71; }
@@ -767,4 +763,26 @@
   .voice-recording-dialog .voice-orbit-ring.ring-three { width: 150px; height: 80px; }
   .voice-recording-dialog .recording-stage-hint { display: none; }
   .voice-recording-dialog .recording-clock strong { font-size: 1.3rem; }
+}
+
+/* Keep recording controls readable while the pointer remains over the replaced action. */
+.voice-recording-dialog .voice-listening-stage button:is(.record-start-button, .voice-stop) {
+  min-height: 52px;
+  min-width: min(220px, 100%);
+  color: #fff8e6;
+  background: #315b42;
+  border-color: #315b42;
+  opacity: 1;
+}
+.voice-recording-dialog .voice-listening-stage button:is(.record-start-button, .voice-stop):hover:not(:disabled) {
+  color: #fff8e6;
+  background: #244a34;
+  border-color: #244a34;
+}
+.voice-recording-dialog .voice-listening-stage button:is(.record-start-button, .voice-stop):focus-visible {
+  outline: 3px solid #8caa70;
+  outline-offset: 4px;
+}
+.voice-recording-dialog .voice-listening-stage button:is(.record-start-button, .voice-stop):disabled {
+  opacity: .6;
 }
