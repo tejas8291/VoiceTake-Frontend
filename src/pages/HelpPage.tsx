@@ -5,7 +5,7 @@ export function HelpPage({ navigate }: { navigate: Navigate }) {
   const questions = [
     {
       question: 'Can I use my own voice?',
-      answer: <>In the <a href="/voices" onClick={event => navigate('/voices', event)}>Voice Library</a>, you can record or upload a sample. Local Kokoro does not clone voices; generation in your own voice requires a compatible connected voice service.</>,
+      answer: <>Yes. Choose Record your voice on Home, or New recording in <a href="/voices" onClick={event => navigate('/voices', event)}>Voice Library → My voice</a>. Record or upload clean solo speech, review the recording, then generate and compare a new sentence. Approve the preview to use your voice in Studio. Local cloning is experimental and needs its separate model setup; Kokoro remains available for built-in voices.</>,
     },
     {
       question: 'How do storytelling presets work?',

@@ -60,7 +60,7 @@ export function SiteFrame({ path, navigate, children }: {
             <a href="/voices" onClick={event => goTo('/voices', event)}>Voice Library</a>
           </nav>
           <nav aria-label="Footer support links">
-            <h2>Support</h2>
+            <h2><a href="/help" onClick={event => goTo('/help', event)}>Support</a></h2>
             <a href="/help" onClick={event => goTo('/help', event)}>Help center</a>
           </nav>
         </div>
