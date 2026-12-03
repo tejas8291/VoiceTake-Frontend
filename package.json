@@ -13,6 +13,7 @@
     "test:script": "node scripts/test-script-import.mjs",
     "test:pronunciation": "node scripts/test-pronunciation-review.mjs",
     "test:characters": "node scripts/test-character-profiles.mjs",
+    "test:voice-preview": "node scripts/test-voice-preview.mjs",
     "check:architecture": "node scripts/check-architecture.mjs"
   },
   "dependencies": {
