@@ -56,8 +56,9 @@ export function VoiceRecordingDialog({
           <LockKeyhole size={14} /> Stays on this computer
         </span>
       </header>
-      <h2 id="record-voice-dialog-title" className="record-room-title">Your voice. Your next story.</h2>
-      <p className="record-room-subtitle">A clean recording. A new sentence. A narrator that sounds like you.</p>
+      <h2 id="record-voice-dialog-title" className="sr-only">
+        Record and review your voice.
+      </h2>
       <div className="record-dialog-body">
         <LocalVoiceStudio
           presentation="dialog"

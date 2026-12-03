@@ -21,18 +21,19 @@ export function LocalVoiceStudio({
   const [library, setLibrary] = useState<LocalVoiceLibrary>()
   const [selected, setSelected] = useState<string>()
   const [adding, setAdding] = useState(presentation === 'dialog')
+  const [reviewingRecording, setReviewingRecording] = useState(false)
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
   const [elapsed, setElapsed] = useState(0)
   const refresh = useCallback(
     async () => setLibrary(await api<LocalVoiceLibrary>('/local-voices')),
-    []
+    [],
   )
   useEffect(() => {
     void refresh().catch((failure) => setError(failure.message))
   }, [refresh])
   const hasPending = library?.profiles.some(
-    (profile) => profile.state === 'previewing'
+    (profile) => profile.state === 'previewing',
   )
   useEffect(() => {
     if (!hasPending) return
@@ -49,7 +50,7 @@ export function LocalVoiceStudio({
     const started = Date.now()
     const timer = setInterval(
       () => setElapsed(Math.floor((Date.now() - started) / 1000)),
-      1000
+      1000,
     )
     return () => clearInterval(timer)
   }, [busy])
@@ -68,7 +69,7 @@ export function LocalVoiceStudio({
       setError(
         failure instanceof Error
           ? failure.message
-          : 'This voice operation could not finish.'
+          : 'This voice operation could not finish.',
       )
       await refresh().catch(() => undefined)
     } finally {
@@ -95,21 +96,19 @@ export function LocalVoiceStudio({
         </header>
       )}
       <ol className="my-voice-steps" aria-label="Voice setup progress">
-        {['Record your voice', 'Listen & compare', 'Save your narrator'].map(
-          (label, index) => (
-            <li
-              key={label}
-              aria-current={
-                (adding || !profile ? 0 : profile.state === 'ready' ? 2 : 1) === index
-                  ? 'step'
-                  : undefined
-              }
-            >
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              {label}
-            </li>
-          )
-        )}
+        {['Record', 'Review', 'Compare'].map((label, index) => (
+          <li
+            key={label}
+            aria-current={
+              (adding || !profile ? (reviewingRecording ? 1 : 0) : 2) === index
+                ? 'step'
+                : undefined
+            }
+          >
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            {label}
+          </li>
+        ))}
       </ol>
       {library && (presentation === 'page' || !library.engine.configured) && (
         <p className="local-engine-status" role="status">
@@ -200,6 +199,7 @@ export function LocalVoiceStudio({
           )}
           {adding || !profile ? (
             <VoiceSampleRecorder
+              onReviewChange={setReviewingRecording}
               savedVoiceCount={library.profiles.length}
               onViewSaved={() => setAdding(false)}
               disabled={blocked}
@@ -231,7 +231,7 @@ export function LocalVoiceStudio({
                   onClick={() => {
                     if (
                       !window.confirm(
-                        `Delete ${profile.name}, its recording and generated preview from this computer? Existing narration takes stay available.`
+                        `Delete ${profile.name}, its recording and generated preview from this computer? Existing narration takes stay available.`,
                       )
                     )
                       return
@@ -276,7 +276,7 @@ export function LocalVoiceStudio({
                   void perform('Generating voice preview', async () => {
                     await api(
                       '/local-voices/' + profile.id + '/preview',
-                      json('POST', { text, language })
+                      json('POST', { text, language }),
                     )
                     onLibraryChange()
                   })
@@ -288,7 +288,7 @@ export function LocalVoiceStudio({
                       json('POST', {
                         preview_id: profile.preview?.id,
                         similarity_confirmed: true,
-                      })
+                      }),
                     )
                     onLibraryChange()
                     onSelect({
