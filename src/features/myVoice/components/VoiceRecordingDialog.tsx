@@ -52,22 +52,12 @@ export function VoiceRecordingDialog({
         >
           <X size={20} />
         </button>
-        <div className="record-dialog-intro">
-          <span className="record-dialog-eyebrow">SOUND LIKE YOURSELF</span>
-          <h2 id="record-voice-dialog-title">
-            A little of your voice.
-            <br />
-            <em>A world of stories.</em>
-          </h2>
-          <p>
-            Record a little. Hear a new line in your voice.
-            <br /> Keep it when it feels like you.
-          </p>
-        </div>
         <span className="record-dialog-private">
           <LockKeyhole size={14} /> Stays on this computer
         </span>
       </header>
+      <h2 id="record-voice-dialog-title" className="record-room-title">Your voice. Your next story.</h2>
+      <p className="record-room-subtitle">A clean recording. A new sentence. A narrator that sounds like you.</p>
       <div className="record-dialog-body">
         <LocalVoiceStudio
           presentation="dialog"

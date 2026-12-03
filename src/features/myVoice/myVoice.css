@@ -549,141 +549,67 @@
   padding: 0.9rem 1.4rem;
   box-shadow: 0 5px 15px #345b3820;
 }
+/* Home opens an immersive recording room; recording state stays in the existing hook. */
 .voice-recording-dialog {
-  border: 1px solid #ffffff30;
-  border-radius: 1.4rem;
-  padding: 0;
-  width: min(1080px, calc(100% - 2rem));
-  max-width: 1080px;
-  max-height: calc(100dvh - 3rem);
-  overflow: auto;
-  background: #f6f5eb;
-  color: #293f2d;
-  box-shadow: 0 30px 100px #0b231a60;
+  box-sizing: border-box; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh;
+  margin: 0; border: 0; border-radius: 0; padding: 0; overflow: auto;
+  color: #233e30; background: radial-gradient(ellipse at 50% 50%, #dce6d4 0%, #f2efe3 45%, #faf8f1 85%);
 }
-.voice-recording-dialog::backdrop {
-  background: #12271ed1;
-  backdrop-filter: blur(10px);
+.voice-recording-dialog::backdrop { background: #f5f3e9; }
+.record-dialog-header { display: flex; align-items: center; gap: 1rem; justify-content: space-between; min-height: 76px; padding: 1rem clamp(1rem,4vw,4rem); }
+.record-dialog-brand { display: flex; align-items: center; gap: .65rem; font-weight: 650; }
+.record-dialog-brand > span { display: grid; place-items: center; width: 32px; height: 32px; background: #dbe5d4; border-radius: 10px; }
+.record-dialog-brand small { color: #73846b; font-size: .6rem; letter-spacing: .14em; margin-left: .5rem; }
+.record-dialog-close { order: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; color: #31553d; background: #ffffff70; border: 1px solid #bccbb6; }
+.record-dialog-close:hover { background: #e0ead8; color: #183b29; }
+.record-dialog-private { display: flex; align-items: center; gap: .5rem; color: #70836b; font-size: .75rem; margin-left: auto; margin-right: 1rem; }
+.record-room-title { display: block; text-align: center; font-size: clamp(1.8rem,4vw,3rem); line-height: 1.3; letter-spacing: -.045em; font-weight: 550; color: #254733; margin: 1rem 1rem .5rem; }
+.record-room-subtitle { text-align: center; color: #71816a; font-size: .9rem; line-height: 1.7; margin: 0 1rem 1.5rem; }
+.local-voice-dialog-content { max-width: 1080px; padding: 0 clamp(1rem,3vw,2rem) 2rem; }
+.record-dialog-footer { text-align: center; padding: 1rem; font-size: .73rem; color: #74816d; }
+.voice-recording-dialog .my-voice-steps { max-width: 680px; margin: 0 auto 1rem; }
+.voice-recording-dialog .local-engine-status { background: transparent; text-align: center; color: #7a8874; font-size: .72rem; padding: 0; }
+.voice-recording-dialog .recording-workspace { grid-template-columns: minmax(0,1fr); max-width: 660px; margin-inline: auto; width: 100%; }
+.voice-recording-dialog .recording-workspace[data-guide-open='true'] { grid-template-columns: minmax(0,1.4fr) minmax(250px,1fr); max-width: none; gap: 2rem; align-items: center; }
+.recording-script-panel[hidden] { display: none; }
+.voice-recording-dialog .voice-listening-stage { background: transparent; border: 0; padding: 1rem; color: #31543d; overflow: visible; }
+.voice-recording-dialog .recording-stage-top { justify-content: center; color: #708569; }
+.voice-recording-dialog .recording-stage-top > span:last-child { display: none; }
+.voice-recording-dialog .voice-orbit-art { width: 260px; height: 210px; }
+.voice-recording-dialog .voice-mic-orb { width: 120px; height: 120px; color: #f6f0d9; background: radial-gradient(circle at 32% 25%, #8ca57a, #4c7351 60%, #31583d); box-shadow: 0 0 calc(35px + var(--mic-level,0) * 70px) #83a97850, inset 0 1px 10px #fffbdf50; transform: scale(calc(1 + var(--mic-level,0) * .15)); }
+.voice-recording-dialog .voice-orbit-ring { width: 180px; height: 180px; border-color: #8fac7d50; transform: scale(calc(1 + var(--mic-level,0) * .3)); animation: none; }
+.voice-recording-dialog .voice-orbit-ring.ring-two { width: 225px; height: 190px; border-color: #bdad7c50; transform: rotate(-25deg) scale(calc(1 + var(--mic-level,0) * .25)); }
+.voice-recording-dialog .voice-orbit-ring.ring-three { width: 245px; height: 155px; border-color: #a7bd9a50; transform: rotate(28deg) scale(calc(1 + var(--mic-level,0) * .35)); }
+.voice-recording-dialog .recording-stage-title { font-size: 1.5rem; font-weight: 500; }
+.voice-recording-dialog .recording-stage-hint,
+.voice-recording-dialog .recording-clock span { color: #7a8b71; }
+.voice-recording-dialog .recording-clock strong { color: #345940; background: #e3e7d8; border: 1px solid #c8d2bb; border-radius: 3rem; padding: .35rem 1.8rem; font-size: 1.6rem; }
+.voice-recording-dialog .record-start-button,
+.voice-recording-dialog .voice-stop { color: #fff8e6; background: #315b42; border-color: #315b42; padding: .7rem 1.4rem; }
+.voice-recording-dialog .record-start-button > span { background: #ffffff15; }
+.voice-recording-dialog .recording-stage-bottom { color: #819077; justify-content: center; padding-top: 1rem; }
+.recording-guide-toggle { border: 0; background: transparent; color: #5f7854; text-decoration: underline; font-size: .78rem; padding: .6rem; margin-top: .6rem; }
+.voice-recording-dialog .recording-script-panel { padding: 1rem; background: #ffffff60; border: 1px solid #d8dfce; border-radius: 1rem; }
+.voice-recording-dialog .recording-save-area { background: #fffdf5; color: #29422e; padding: 1.25rem; border: 1px solid #d9dfcf; border-radius: 1rem; }
+.voice-recording-dialog .my-voice-review { background: #fffdf5; color: #29422e; border: 1px solid #d9dfcf; border-radius: 1.2rem; padding: clamp(1rem,3vw,2rem); }
+.voice-recording-dialog .voice-upload-field { color: #446542; border-color: #9eb48f; }
+.voice-recording-dialog .voice-upload-field input { color: #446542; }
+@media (prefers-reduced-motion: reduce) {
+  .voice-recording-dialog .voice-orbit-art span { transform: none; }
 }
-.record-dialog-header {
-  position: relative;
-  padding: 1.3rem 2rem 1.5rem;
-  background: radial-gradient(ellipse at 90% 60%, #45654a, #183d2d 70%);
-  color: #f5ebd2;
-  overflow: hidden;
-}
-.record-dialog-header::after {
-  content: '';
-  position: absolute;
-  right: -40px;
-  top: 60px;
-  width: 370px;
-  height: 180px;
-  border: 1px solid #d7d59d36;
-  border-radius: 50%;
-  transform: rotate(-25deg);
-  pointer-events: none;
-}
-.record-dialog-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 650;
-  font-size: 0.9rem;
-}
-.record-dialog-brand > span {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  background: #ffffff12;
-  border-radius: 8px;
-}
-.record-dialog-brand small {
-  font-size: 0.51rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  border-left: 1px solid #b9c2a84f;
-  margin-left: 0.3rem;
-  padding-left: 0.7rem;
-  color: #c5cdae;
-}
-.record-dialog-close {
-  position: absolute;
-  right: 1.3rem;
-  top: 1.2rem;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid #c0ceb440;
-  border-radius: 50%;
-  color: #efe7cc;
-  background: transparent;
-  z-index: 1;
-}
-.record-dialog-close:hover {
-  color: #fff6df;
-  background: #ffffff12;
-}
-.record-dialog-intro {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 0 2rem;
-  align-items: end;
-  margin-top: 1.2rem;
-}
-.record-dialog-eyebrow {
-  grid-column: 1 / -1;
-  display: block;
-  font-size: 0.54rem;
-  letter-spacing: 0.17em;
-  color: #d3d0a2;
-  margin-bottom: 0.6rem;
-}
-.record-dialog-intro h2 {
-  display: block;
-  font-family: Manrope, Inter, sans-serif;
-  color: #f6ecd3;
-  font-size: 1.9rem;
-  line-height: 1.22;
-  font-weight: 500;
-  margin: 0;
-  letter-spacing: -0.04em;
-}
-.record-dialog-intro h2 em {
-  font-family: Georgia, serif;
-  color: #e0d8a5;
-  font-weight: 400;
-}
-.record-dialog-intro p {
-  position: static;
-  margin: 0;
-  font-size: 0.8rem;
-  color: #c4d0b5;
-  line-height: 1.8;
-  max-width: 35ch;
-}
-.record-dialog-private {
-  position: absolute;
-  right: 4.7rem;
-  top: 1.7rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.65rem;
-  color: #d6d9ba;
-}
-.local-voice-dialog-content {
-  padding: 1.4rem 2rem;
-}
-.record-dialog-footer {
-  border-top: 1px solid #dfe3d5;
-  text-align: center;
-  padding: 0.9rem 1rem;
-  font-size: 0.68rem;
-  color: #7b836c;
+@media (min-width: 641px) and (max-height: 800px) {
+  .record-dialog-header { min-height: 60px; padding-block: .5rem; }
+  .record-room-title { margin-top: .4rem; font-size: 2rem; }
+  .record-room-subtitle { margin-bottom: .8rem; }
+  .voice-recording-dialog .my-voice-steps { margin-bottom: .5rem; }
+  .voice-recording-dialog .local-engine-status { margin-block: .5rem; }
+  .voice-recording-dialog .voice-orbit-art { height: 140px; }
+  .voice-recording-dialog .voice-mic-orb { width: 100px; height: 100px; }
+  .voice-recording-dialog .voice-orbit-ring { width: 135px; height: 135px; }
+  .voice-recording-dialog .voice-orbit-ring.ring-two { width: 170px; height: 125px; }
+  .voice-recording-dialog .voice-orbit-ring.ring-three { width: 185px; height: 105px; }
+  .voice-recording-dialog .recording-stage-title { font-size: 1.2rem; }
+  .voice-recording-dialog .recording-stage-bottom { padding-top: .4rem; }
 }
 @media (max-width: 800px) {
   .record-dialog-intro {
@@ -706,10 +632,6 @@
   }
   .record-dialog-intro p br {
     display: none;
-  }
-  .record-dialog-private {
-    right: 2rem;
-    top: 1.7rem;
   }
 }
 @media (max-width: 640px) {
@@ -745,10 +667,13 @@
   .record-dialog-intro h2 {
     font-size: 1.65rem;
   }
-  .record-dialog-private {
-    position: static;
-    margin-top: 1rem;
-  }
+  .record-dialog-private { display: none; }
+  .voice-recording-dialog .recording-workspace,
+  .voice-recording-dialog .recording-workspace[data-guide-open='true'] { grid-template-columns: minmax(0, 1fr); }
+  .record-room-title { margin-top: 1.5rem; }
+  .record-room-subtitle { font-size: .8rem; }
+  .voice-recording-dialog .voice-orbit-art { height: 165px; }
+  .voice-recording-dialog .recording-save-area { grid-template-columns: minmax(0, 1fr); }
   .local-voice-dialog-content {
     padding: 1.15rem;
   }
@@ -797,4 +722,49 @@
   font-size: 0.65rem;
   padding: 0.45rem 0.6rem;
   min-height: 32px;
+}
+
+@media (max-width: 640px) {
+  .voice-recording-dialog .record-dialog-header { min-height: 60px; padding: .5rem 1rem; }
+  .voice-recording-dialog .record-room-title { margin: .5rem 1rem; font-size: 1.6rem; }
+  .voice-recording-dialog .record-room-subtitle { margin-bottom: .7rem; font-size: .75rem; }
+  .voice-recording-dialog .local-voice-dialog-content { padding-top: 0; }
+  .voice-recording-dialog .my-voice-steps li { padding-bottom: .5rem; gap: .25rem; font-size: .6rem; }
+  .voice-recording-dialog .local-engine-status { margin-block: .4rem; font-size: .65rem; line-height: 1.4; }
+  .voice-recording-dialog .recording-source-switch button { padding: .4rem .5rem; font-size: .7rem; }
+  .voice-recording-dialog .recording-toolbar { gap: .3rem; margin-bottom: .25rem; }
+  .voice-recording-dialog .recording-existing-voices { font-size: .6rem; padding: .35rem; }
+  .voice-recording-dialog .voice-orbit-art { height: 140px; }
+  .voice-recording-dialog .voice-mic-orb { width: 100px; height: 100px; }
+  .voice-recording-dialog .voice-orbit-ring { width: 140px; height: 140px; }
+  .voice-recording-dialog .voice-orbit-ring.ring-two { width: 190px; height: 130px; }
+  .voice-recording-dialog .voice-orbit-ring.ring-three { width: 200px; height: 110px; }
+  .voice-recording-dialog .recording-stage-title { font-size: 1.2rem; }
+  .voice-recording-dialog .recording-stage-hint { font-size: .7rem; }
+}
+
+@media (max-width: 640px) {
+  .voice-recording-dialog .record-room-title { font-size: 1.45rem; margin-block: .3rem; }
+  .voice-recording-dialog .record-room-subtitle { font-size: .7rem; line-height: 1.5; margin-bottom: .6rem; }
+  .voice-recording-dialog .voice-orbit-art { height: 120px; }
+  .voice-recording-dialog .voice-mic-orb { width: 88px; height: 88px; }
+  .voice-recording-dialog .recording-stage-top { font-size: .5rem; }
+  .voice-recording-dialog .voice-listening-stage { padding: .5rem; }
+  .voice-recording-dialog .recording-stage-bottom { display: none; }
+  .voice-recording-dialog .microphone-waveform { height: 28px; }
+  .voice-recording-dialog .recording-clock { margin-bottom: .6rem; }
+  .voice-recording-dialog .record-dialog-footer { padding-top: 0; font-size: .65rem; }
+}
+
+@media (max-width: 640px) and (max-height: 650px) {
+  .voice-recording-dialog .record-room-subtitle { display: none; }
+  .voice-recording-dialog .record-dialog-header { min-height: 50px; padding-block: .25rem; }
+  .voice-recording-dialog .record-room-title { font-size: 1.2rem; }
+  .voice-recording-dialog .voice-orbit-art { height: 95px; }
+  .voice-recording-dialog .voice-mic-orb { width: 75px; height: 75px; }
+  .voice-recording-dialog .voice-orbit-ring { width: 100px; height: 100px; }
+  .voice-recording-dialog .voice-orbit-ring.ring-two { width: 140px; height: 90px; }
+  .voice-recording-dialog .voice-orbit-ring.ring-three { width: 150px; height: 80px; }
+  .voice-recording-dialog .recording-stage-hint { display: none; }
+  .voice-recording-dialog .recording-clock strong { font-size: 1.3rem; }
 }
