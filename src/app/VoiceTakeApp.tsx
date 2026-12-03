@@ -396,7 +396,7 @@ export function VoiceTakeApp() {
                 onClick={() => setVoiceTab('mine')}>My voice</button>
             </div>
             <div id="voice-library-panel" role="tabpanel" aria-labelledby={voiceTab === 'browse' ? 'browse-voices-tab' : 'my-voice-tab'}>
-              {voiceTab === 'browse' ? voicePicker : status?.provider !== 'elevenlabs' ? <LocalVoiceStudio disabled={Boolean(busy)} onSelect={voice => { setNarratorVoice(voice); navigate('/studio') }} onLibraryChange={deletedId => {
+              {voiceTab === 'browse' ? voicePicker : status?.provider !== 'elevenlabs' ? <LocalVoiceStudio catalogRevision={localVoiceRevision} onNewRecording={() => setRecordingDialogOpen(true)} disabled={Boolean(busy)} onSelect={voice => { setNarratorVoice(voice); navigate('/studio') }} onLibraryChange={deletedId => {
                 setLocalVoiceRevision(value => value+1)
                 if (deletedId) setProjects(current => ({ ...current, items: current.items.map(item => item.voice?.id === deletedId ? { ...item, voice: undefined } : item), voicePresets: current.voicePresets?.filter(voice => voice.id !== deletedId) }))
               }} /> : <VoiceProfile status={status} disabled={Boolean(busy)} navigate={navigate}

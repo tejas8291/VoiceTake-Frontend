@@ -1337,3 +1337,38 @@
     height: 105px;
   }
 }
+
+.my-voice-heading {
+  flex-wrap: wrap;
+}
+.my-voice-new-recording {
+  margin-left: auto;
+  min-height: 44px;
+}
+.my-voice-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px dashed #b8c8ad;
+  border-radius: 1rem;
+  background: #f6f7ed;
+  color: #526c49;
+}
+.my-voice-empty h3,
+.my-voice-empty p {
+  margin: 0;
+}
+.my-voice-empty p {
+  max-width: 48ch;
+  line-height: 1.7;
+  font-size: 0.85rem;
+}
+@media (max-width: 640px) {
+  .my-voice-new-recording {
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+  }
+}

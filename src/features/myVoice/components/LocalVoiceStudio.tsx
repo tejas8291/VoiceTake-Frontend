@@ -12,9 +12,13 @@ export function LocalVoiceStudio({
   onSelect,
   onLibraryChange,
   presentation = 'page',
+  onNewRecording,
+  catalogRevision = 0,
 }: {
   disabled: boolean
   presentation?: 'page' | 'dialog'
+  onNewRecording?: () => void
+  catalogRevision?: number
   onSelect: (voice: Voice) => void
   onLibraryChange: (deletedId?: string) => void
 }) {
@@ -31,7 +35,7 @@ export function LocalVoiceStudio({
   )
   useEffect(() => {
     void refresh().catch((failure) => setError(failure.message))
-  }, [refresh])
+  }, [refresh, catalogRevision])
   const hasPending = library?.profiles.some(
     (profile) => profile.state === 'previewing',
   )
@@ -88,28 +92,40 @@ export function LocalVoiceStudio({
           </span>
           <div>
             <span className="my-voice-label">MY VOICE · EXPERIMENTAL</span>
-            <h2 id="local-voice-title">Make the next story yours.</h2>
+            <h2 id="local-voice-title">Your saved voices.</h2>
             <p>
-              Record once. Compare a new line. Keep the voice you recognise.
+              Listen, compare and choose a narrator. Add a new recording
+              whenever you need one.
             </p>
           </div>
+          <button
+            type="button"
+            className="primary my-voice-new-recording"
+            disabled={blocked || !library?.engine.enabled}
+            onClick={onNewRecording}
+          >
+            <Plus size={17} /> New recording
+          </button>
         </header>
       )}
-      <ol className="my-voice-steps" aria-label="Voice setup progress">
-        {['Record', 'Review', 'Compare'].map((label, index) => (
-          <li
-            key={label}
-            aria-current={
-              (adding || !profile ? (reviewingRecording ? 1 : 0) : 2) === index
-                ? 'step'
-                : undefined
-            }
-          >
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            {label}
-          </li>
-        ))}
-      </ol>
+      {presentation === 'dialog' && (
+        <ol className="my-voice-steps" aria-label="Voice setup progress">
+          {['Record', 'Review', 'Compare'].map((label, index) => (
+            <li
+              key={label}
+              aria-current={
+                (adding || !profile ? (reviewingRecording ? 1 : 0) : 2) ===
+                index
+                  ? 'step'
+                  : undefined
+              }
+            >
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              {label}
+            </li>
+          ))}
+        </ol>
+      )}
       {library && (presentation === 'page' || !library.engine.configured) && (
         <p className="local-engine-status" role="status">
           {library.engine.message}
@@ -188,16 +204,27 @@ export function LocalVoiceStudio({
                   </span>
                 </button>
               ))}
-              <button
-                type="button"
-                disabled={blocked}
-                onClick={() => setAdding(true)}
-              >
-                <Plus size={17} /> New recording
-              </button>
+              {presentation === 'dialog' && (
+                <button
+                  type="button"
+                  disabled={blocked}
+                  onClick={() => setAdding(true)}
+                >
+                  <Plus size={17} /> New recording
+                </button>
+              )}
             </div>
           )}
-          {adding || !profile ? (
+          {presentation === 'page' && !profile ? (
+            <div className="my-voice-empty" role="status">
+              <Mic2 size={28} aria-hidden="true" />
+              <h3>Your voice library starts here.</h3>
+              <p>
+                Choose New recording to record or upload, review your sample and
+                compare a generated preview.
+              </p>
+            </div>
+          ) : presentation === 'dialog' && (adding || !profile) ? (
             <VoiceSampleRecorder
               onReviewChange={setReviewingRecording}
               savedVoiceCount={library.profiles.length}
@@ -214,7 +241,7 @@ export function LocalVoiceStudio({
                 })
               }}
             />
-          ) : (
+          ) : profile ? (
             <div className="my-voice-review" key={profile.id}>
               <div className="my-voice-profile-title">
                 <div>
@@ -322,7 +349,7 @@ export function LocalVoiceStudio({
                 </button>
               )}
             </div>
-          )}
+          ) : null}
         </>
       )}
     </section>
