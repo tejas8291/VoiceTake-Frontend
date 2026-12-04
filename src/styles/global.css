@@ -1018,7 +1018,7 @@ html { scroll-padding-bottom: calc(var(--studio-player-height, 120px) + 1rem); }
 .generation-recovery p { line-height: 1.65; overflow-wrap: anywhere; }
 
 /* Pronunciation suggestions invite review without blocking the narration workflow. */
-.pronunciation-count { display: inline-block; margin-left: .5rem; padding: .15rem .4rem; border-radius: 1rem; background: #e8ebf2; color: var(--accent); font-size: .7rem; font-weight: 600; }
+.pronunciation-count { display: inline-block; margin-left: .5rem; padding: .15rem .4rem; border-radius: 1rem; background: var(--tint); color: var(--accent-hover); font-size: .75rem; font-weight: 600; }
 .pronunciation-review { margin: .8rem 0; padding: .7rem; border: 1px solid var(--border); border-radius: .6rem; background: #f7f8fb; }
 .pronunciation-review > summary { cursor: pointer; font-size: .85rem; font-weight: 650; line-height: 1.6; }
 .pronunciation-review ul { list-style: none; margin: 0; padding: 0; }

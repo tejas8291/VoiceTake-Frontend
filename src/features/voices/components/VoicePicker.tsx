@@ -160,7 +160,7 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
         <span className="icon-tile"><AudioLines size={19} aria-hidden="true" /></span>
         <div>
           <h3 id="voice-picker-title">Narrator voice</h3>
-          <p>{engine === 'demo' ? 'Choose a voice type or select a card. Play previews a sample.' : 'Browse and preview voices from your account.'}</p>
+          <p>{engine === 'demo' ? 'Choose a narrator and listen to a sample.' : engine === 'elevenlabs' ? 'Browse and preview voices from your account.' : 'Connecting to your voice library…'}</p>
         </div>
       </div>
       {compact && <div className="compact-narrator">
