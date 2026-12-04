@@ -574,7 +574,7 @@ export function VoiceTakeApp() {
             {take && !gapMatches && <p className="help">Generate a new take to apply a different gap between segments.</p>}
             </details>
             <details className="panel pronunciation-panel">
-              <summary id="pronunciation">Pronunciations{pronunciationRisks.length > 0 && <span className="pronunciation-count">{pronunciationRisks.length} suggestions</span>}</summary>
+              <summary id="pronunciation">Pronunciations{pronunciationRisks.length > 0 && <span className="pronunciation-count">{pronunciationRisks.length} {pronunciationRisks.length === 1 ? 'suggestion' : 'suggestions'}</span>}</summary>
               <p>Project entries take priority over the dictionary shared across episodes.</p>
               <label>Dictionary
                 <select aria-label="Pronunciation dictionary" value={sharedDictionary ? 'shared' : 'project'}

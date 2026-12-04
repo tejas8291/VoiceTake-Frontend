@@ -36,7 +36,7 @@ export function MicrophoneWaveform({ stream }: { stream?: MediaStream }) {
       const response = 1 - Math.exp(-elapsed / (level > smoothedLevel ? 90 : 240))
       smoothedLevel += (level - smoothedLevel) * response
       stage?.style.setProperty('--mic-level', smoothedLevel.toFixed(3))
-      paint.fillStyle = '#54795d'
+      paint.fillStyle = '#4263df'
       for (let bar = 0; bar < 48; bar++) {
         const chunk = values.subarray(bar * 20, bar * 20 + 20)
         let barEnergy = 0

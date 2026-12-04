@@ -14,7 +14,7 @@ export function PronunciationReview({ risks, aliases, disabled, onReview }: Prop
   const [visible, setVisible] = useState(6)
   const saved = new Set(Object.keys(aliases).map(pronunciationKey))
   return <details className="pronunciation-review">
-    <summary>Review script pronunciation · {risks.length} suggestions</summary>
+    <summary>Review script pronunciation · {risks.length} {risks.length === 1 ? 'suggestion' : 'suggestions'}</summary>
     <p className="help">These words may need a listen, not necessarily a correction. Nothing is changed automatically.</p>
     {!risks.length && <p className="help">No suggestions from these checks. You can still add any word below; unknown names may be missed.</p>}
     <ul>

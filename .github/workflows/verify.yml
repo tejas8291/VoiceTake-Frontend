@@ -20,4 +20,6 @@ jobs:
       - run: npm run test:pronunciation
       - run: npm run test:characters
       - run: npm run test:voice-preview
+      - run: npm run test:home
+      - run: npm run test:voices
       - run: npm run build
