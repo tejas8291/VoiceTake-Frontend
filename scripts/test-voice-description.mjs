@@ -14,7 +14,7 @@ try {
   assert.equal(voiceDescription({ ...voice, id: 'hindi-natural-male' }, 'demo', 'hi'), 'Kokoro neural voice')
   assert.equal(voiceDescription({ ...voice, id: 'other-provider' }, 'elevenlabs', 'hi'), '')
   assert.match(voiceDescription(voice, 'demo', 'en'), /Not available for the selected language/)
-  assert.match(voiceDescription({ ...voice, id: 'young-bright', age: 'Childlike' }, 'demo', 'hi'), /adult Hindi speaker/);
-  assert.match(voiceDescription({ ...voice, id: 'senior-soft', age: 'Older adult' }, 'demo', 'hinglish'), /adult Hindi speaker/);
+  assert.match(voiceDescription({ ...voice, id: 'young-bright', age: 'Childlike', languages: [], description: 'Age-specific voices are not available in the installed model.' }, 'demo', 'hi'), /not available/);
+  assert.match(voiceDescription({ ...voice, id: 'senior-soft', age: 'Older adult', languages: [], description: 'Age-specific voices are not available in the installed model.' }, 'demo', 'hinglish'), /not available/);
   console.log('Voice source descriptions passed: personal, Kokoro, hosted and language restrictions.')
 } finally { rmSync(output, { recursive: true, force: true }) }

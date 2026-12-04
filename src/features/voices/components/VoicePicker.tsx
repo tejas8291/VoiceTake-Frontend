@@ -236,6 +236,9 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
         <p className="voice-help" role="status">{languageNames[resolvedLanguage]} detected</p>
       )}
       {choice && <p className="voice-help"><strong>Voice for next take:</strong> {voiceName(choice)}</p>}
+      {choice?.languages && !choice.languages.includes(resolvedLanguage) && (
+        <p className="voice-error" role="alert">This voice is unavailable for the selected language. Choose an available adult narrator before generating.</p>
+      )}
       {showHindiSwitch && (
         <button type="button" disabled={disabled} onClick={() => onSelect(naturalHindi)}>
           Use {voiceName(naturalHindi)}

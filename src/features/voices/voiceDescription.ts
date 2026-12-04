@@ -19,11 +19,7 @@ export function voiceDescription(
     voice.languages && !voice.languages.includes(language)
       ? 'Not available for the selected language'
       : ''
-  const ageLimit = provider === 'demo' && language !== 'en'
-    && ['young-bright', 'senior-soft', 'senior-low'].includes(voice.id)
-      ? 'Uses an adult Hindi speaker; age-specific voice unavailable'
-      : ''
-  return [voice.age, voice.sound, source, ageLimit, unavailable]
+  return [voice.age, voice.sound, source, voice.description, unavailable]
     .filter(Boolean)
     .join(' · ')
 }
