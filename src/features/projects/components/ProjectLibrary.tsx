@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowRight, FileText, Plus } from 'lucide-react'
 import { languageNames } from '../../../shared/lib/language'
 import type { Project } from '../projectStorage'
+import '../projects.css'
 
 type Props = {
   projects: Project[]

@@ -23,20 +23,20 @@
 .my-voice-label {
   font-size: 0.67rem;
   letter-spacing: 0.15em;
-  color: #59715d;
+  color: var(--muted);
 }
 .local-engine-status {
   padding: 0.65rem 0.9rem;
   border-radius: 0.65rem;
-  background: #eff3e9;
-  color: #5a6c53;
+  background: #e9ecf3;
+  color: #53596c;
   font-size: 0.8rem;
   line-height: 1.6;
   margin: 0.75rem 0 1rem;
 }
 .voice-privacy-note {
   display: block;
-  color: #59665b;
+  color: var(--muted);
   font-size: 0.8rem;
   line-height: 1.65;
   margin: 0.85rem 0;
@@ -54,8 +54,8 @@
   align-items: center;
   gap: 0.65rem;
   font-size: 0.8rem;
-  color: #7b8375;
-  border-bottom: 1px solid #e0e4d9;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
   padding: 0 0 0.85rem;
 }
 .my-voice-steps li span {
@@ -64,18 +64,18 @@
   border-radius: 50%;
   width: 28px;
   height: 28px;
-  background: #e9ede3;
+  background: var(--tint);
   font-size: 0.68rem;
   flex: none;
 }
 .my-voice-steps li[aria-current='step'] {
-  color: #254c36;
-  border-color: #729567;
+  color: var(--accent-hover);
+  border-color: var(--accent);
   font-weight: 650;
 }
 .my-voice-steps li[aria-current='step'] span {
-  background: #284f3a;
-  color: #f6efd7;
+  background: var(--accent);
+  color: #fff;
 }
 .voice-record-form,
 .voice-preview-comparison {
@@ -96,7 +96,7 @@
   display: flex;
   gap: 0.25rem;
   margin-bottom: 0.75rem;
-  background: #e9ede3;
+  background: var(--tint);
   border-radius: 0.65rem;
   padding: 0.25rem;
   width: fit-content;
@@ -110,13 +110,13 @@
   box-shadow: none;
   padding: 0.55rem 0.75rem;
   font-size: 0.78rem;
-  color: #68775e;
+  color: #5e6477;
   min-height: 36px;
 }
 .recording-source-switch button[aria-pressed='true'] {
-  background: #fffef8;
-  color: #254b35;
-  box-shadow: 0 2px 5px #1835210b;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 5px #181f350b;
 }
 .voice-listening-stage {
   position: relative;
@@ -130,9 +130,9 @@
   color: #faf4df;
   background: radial-gradient(
     ellipse at 48% 28%,
-    #385d47 0%,
-    #183d2e 48%,
-    #0c2c22 100%
+    #38415d 0%,
+    #18213d 48%,
+    #0c142c 100%
   );
   text-align: center;
 }
@@ -157,7 +157,7 @@
   width: 100%;
   font-size: 0.55rem;
   letter-spacing: 0.09em;
-  color: #c5d1b4;
+  color: #b4bbd1;
 }
 .recording-live-state {
   display: flex;
@@ -168,11 +168,11 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #89967d;
+  background: #7d8396;
 }
 .voice-listening-stage[data-recording='true'] .recording-live-state i {
-  background: #c7e39b;
-  box-shadow: 0 0 8px #d7f3b1;
+  background: #9bade3;
+  box-shadow: 0 0 8px #b2c2f2;
 }
 .voice-orbit-art {
   position: relative;
@@ -199,7 +199,7 @@
   width: 205px;
   height: 105px;
   transform: rotate(30deg);
-  border-color: #b8d8bd30;
+  border-color: #b8c0d830;
 }
 .voice-mic-orb {
   display: grid;
@@ -208,11 +208,11 @@
   height: 103px;
   border-radius: 50%;
   color: #f0e3b9;
-  background: radial-gradient(circle at 35% 25%, #6a8965, #315c41 65%, #1e4934);
+  background: radial-gradient(circle at 35% 25%, #656e89, #313c5c 65%, #1e2949);
   border: 1px solid #d9d8ac65;
   box-shadow:
     inset 0 1px 12px #fff2bd15,
-    0 12px 40px #071e1766;
+    0 12px 40px #070d1e66;
 }
 
 @keyframes voice-live-ripple {
@@ -229,7 +229,7 @@
 }
 .recording-stage-hint {
   margin: 0.45rem 0 0;
-  color: #bdccaf;
+  color: #afb6cc;
   font-size: 0.75rem;
   line-height: 1.6;
 }
@@ -255,7 +255,7 @@
 }
 .recording-clock span {
   font-size: 0.68rem;
-  color: #b9c9ad;
+  color: #adb4c9;
 }
 .voice-listening-stage .record-start-button,
 .voice-listening-stage .voice-stop {
@@ -264,7 +264,7 @@
   justify-content: center;
   gap: 0.75rem;
   background: #f4ead0;
-  color: #244936;
+  color: #242d49;
   border: 1px solid #f4ead0;
   border-radius: 3rem;
   padding: 0.6rem 1.15rem 0.6rem 0.6rem;
@@ -303,7 +303,7 @@
 .recording-guide-heading > span {
   font-size: 0.57rem;
   letter-spacing: 0.13em;
-  color: #7d846d;
+  color: #6d7384;
 }
 .recording-guide-heading h3 {
   font-family: Manrope, Inter, sans-serif;
@@ -311,12 +311,12 @@
   line-height: 1.3;
   font-weight: 600;
   margin: 0.65rem 0;
-  color: #2d4533;
+  color: #2d3345;
 }
 .recording-guide-heading > p {
   font-size: 0.8rem;
   line-height: 1.7;
-  color: #74806c;
+  color: #6c7180;
   margin-bottom: 1rem;
 }
 .local-voice-studio label {
@@ -330,7 +330,7 @@
   align-items: flex-start;
   line-height: 1.65;
   font-size: 0.73rem;
-  color: #68725e;
+  color: #5e6372;
 }
 .local-voice-studio label.check input {
   flex: none;
@@ -353,7 +353,7 @@
 }
 .voice-reading-guide {
   border: 1px solid #e2e3d4;
-  background: #fffef8;
+  background: var(--surface);
   border-radius: 0.75rem;
   padding: 0.85rem 1rem;
   margin: 0.85rem 0;
@@ -363,7 +363,7 @@
 .voice-reading-guide p {
   line-height: 1.95;
   font-size: 0.9rem;
-  color: #65705b;
+  color: #5b6070;
   margin: 0;
 }
 .recording-guidance {
@@ -373,12 +373,12 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: #4f6845;
+  color: #454e68;
   font-size: 0.74rem;
 }
 .recording-guidance p {
   margin: 0.5rem 0 0;
-  color: #7b826c;
+  color: #6c7282;
   font-size: 0.73rem;
   line-height: 1.75;
 }
@@ -387,7 +387,7 @@
   grid-template-columns: minmax(180px, 1fr) minmax(180px, 1.4fr) auto;
   gap: 1.25rem;
   align-items: end;
-  border-top: 1px solid #dfe3d5;
+  border-top: 1px solid #d5d8e3;
   padding-top: 1.1rem;
 }
 .recording-save-area .primary {
@@ -415,20 +415,20 @@
   gap: 1rem;
 }
 .voice-ab-players > div {
-  border: 1px solid #d9dfd3;
+  border: 1px solid #d3d6df;
   border-radius: 0.8rem;
   padding: 1rem;
   min-width: 0;
 }
 .voice-preview-empty {
   font-size: 0.9rem;
-  color: #687568;
+  color: #686b75;
   min-height: 54px;
   display: flex;
   align-items: center;
 }
 .voice-preview-metadata {
-  color: #64705f;
+  color: #5f6370;
   font-size: 0.78rem;
   line-height: 1.7;
 }
@@ -436,8 +436,8 @@
   display: flex;
   align-items: flex-start;
   gap: 0.8rem;
-  background: #edf3e9;
-  border: 1px solid #cfddc8;
+  background: #e9ecf3;
+  border: 1px solid #c8cddd;
   padding: 1rem;
   border-radius: 0.8rem;
   margin: 1rem 0;
@@ -474,9 +474,9 @@
   font-weight: 400;
 }
 .my-voice-profile-list button[aria-pressed='true'] {
-  background: #e8f0e3;
-  border-color: #7b9572;
-  color: #244b32;
+  background: #e3e6f0;
+  border-color: #727b95;
+  color: #242e4b;
 }
 .my-voice-profile-title {
   display: flex;
@@ -489,7 +489,7 @@
   margin: 0;
 }
 .my-voice-profile-title p {
-  color: #64705f;
+  color: #5f6370;
   font-size: 0.82rem;
   line-height: 1.7;
 }
@@ -506,14 +506,14 @@
 }
 .voice-upload-field {
   padding: 1rem;
-  border: 1px dashed #bbcba0;
+  border: 1px dashed #a0abcb;
   border-radius: 0.8rem;
   color: #f1ead1;
   gap: 0.7rem !important;
   margin: 1rem 0;
 }
 .voice-upload-field input {
-  color: #e3e8d2;
+  color: #d2d8e8;
   max-width: 100%;
 }
 .home-record-voice {
@@ -525,8 +525,8 @@
   gap: 1.4rem;
   padding: 1.5rem 1.7rem;
   box-sizing: border-box;
-  background: linear-gradient(115deg, #edf0e3, #e2ead7);
-  border: 1px solid #d9e2cf;
+  background: linear-gradient(115deg, #e3e6f0, #d7dcea);
+  border: 1px solid #cfd4e2;
   border-radius: 1rem;
 }
 .home-record-voice h2 {
@@ -536,14 +536,14 @@
 .home-record-voice p {
   margin: 0;
   line-height: 1.6;
-  color: #586b57;
+  color: #575c6b;
   max-width: 58ch;
 }
 .home-record-voice button {
   flex-shrink: 0;
   border-radius: 3rem;
   padding: 0.9rem 1.4rem;
-  box-shadow: 0 5px 15px #345b3820;
+  box-shadow: 0 5px 15px #343e5b20;
 }
 /* Home opens an immersive recording room; recording state stays in the existing hook. */
 .voice-recording-dialog {
@@ -557,16 +557,16 @@
   border-radius: 0;
   padding: 0;
   overflow: auto;
-  color: #233e30;
+  color: var(--ink);
   background: radial-gradient(
     ellipse at 50% 50%,
-    #dce6d4 0%,
-    #f2efe3 45%,
-    #faf8f1 85%
+    #d4d8e6 0%,
+    #f0f3fc 45%,
+    var(--page) 85%
   );
 }
 .voice-recording-dialog::backdrop {
-  background: #f5f3e9;
+  background: var(--page);
 }
 .record-dialog-header {
   display: flex;
@@ -587,11 +587,11 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  background: #dbe5d4;
+  background: #d4d8e5;
   border-radius: 10px;
 }
 .record-dialog-brand small {
-  color: #73846b;
+  color: #6b7184;
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   margin-left: 0.5rem;
@@ -604,19 +604,19 @@
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  color: #31553d;
+  color: #313a55;
   background: #ffffff70;
-  border: 1px solid #bccbb6;
+  border: 1px solid #b6bbcb;
 }
 .record-dialog-close:hover {
-  background: #e0ead8;
-  color: #183b29;
+  background: var(--tint);
+  color: #18213b;
 }
 .record-dialog-private {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #70836b;
+  color: var(--muted);
   font-size: 0.75rem;
   margin-left: auto;
   margin-right: 1rem;
@@ -628,12 +628,12 @@
   line-height: 1.3;
   letter-spacing: -0.045em;
   font-weight: 550;
-  color: #254733;
+  color: #252d47;
   margin: 1rem 1rem 0.5rem;
 }
 .record-room-subtitle {
   text-align: center;
-  color: #71816a;
+  color: #6a7081;
   font-size: 0.9rem;
   line-height: 1.7;
   margin: 0 1rem 1.5rem;
@@ -646,7 +646,7 @@
   text-align: center;
   padding: 1rem;
   font-size: 0.73rem;
-  color: #74816d;
+  color: #6d7281;
 }
 .voice-recording-dialog .my-voice-steps {
   max-width: 680px;
@@ -655,7 +655,7 @@
 .voice-recording-dialog .local-engine-status {
   background: transparent;
   text-align: center;
-  color: #7a8874;
+  color: #747988;
   font-size: 0.72rem;
   padding: 0;
 }
@@ -678,12 +678,12 @@
   background: transparent;
   border: 0;
   padding: 1rem;
-  color: #31543d;
+  color: #313a54;
   overflow: visible;
 }
 .voice-recording-dialog .recording-stage-top {
   justify-content: center;
-  color: #708569;
+  color: #697085;
 }
 .voice-recording-dialog .recording-stage-top > span:last-child {
   display: none;
@@ -696,29 +696,29 @@
   width: 120px;
   height: 120px;
   color: #f6f0d9;
-  background: radial-gradient(circle at 32% 25%, #8ca57a, #4c7351 60%, #31583d);
+  background: radial-gradient(circle at 32% 25%, #7a85a5, #4c5673 60%, #313b58);
   box-shadow:
-    0 0 calc(35px + var(--mic-level, 0) * 70px) #83a97850,
+    0 0 calc(35px + var(--mic-level, 0) * 70px) #7884a950,
     inset 0 1px 10px #fffbdf50;
   transform: scale(calc(1 + var(--mic-level, 0) * 0.08));
 }
 .voice-recording-dialog .voice-orbit-ring {
   width: 180px;
   height: 180px;
-  border-color: #8fac7d50;
+  border-color: #7d89ac50;
   transform: scale(calc(1 + var(--mic-level, 0) * 0.15));
   animation: none;
 }
 .voice-recording-dialog .voice-orbit-ring.ring-two {
   width: 225px;
   height: 190px;
-  border-color: #bdad7c50;
+  border-color: #8da8ed50;
   transform: rotate(-25deg) scale(calc(1 + var(--mic-level, 0) * 0.12));
 }
 .voice-recording-dialog .voice-orbit-ring.ring-three {
   width: 245px;
   height: 155px;
-  border-color: #a7bd9a50;
+  border-color: #9aa3bd50;
   transform: rotate(28deg) scale(calc(1 + var(--mic-level, 0) * 0.155));
 }
 .voice-recording-dialog .recording-stage-title {
@@ -727,35 +727,35 @@
 }
 .voice-recording-dialog .recording-stage-hint,
 .voice-recording-dialog .recording-clock span {
-  color: #7a8b71;
+  color: #71778b;
 }
 .voice-recording-dialog .recording-clock strong {
-  color: #345940;
-  background: #e3e7d8;
-  border: 1px solid #c8d2bb;
+  color: var(--accent-hover);
+  background: var(--tint);
+  border: 1px solid var(--border);
   border-radius: 3rem;
   padding: 0.35rem 1.8rem;
   font-size: 1.6rem;
 }
 .voice-recording-dialog .record-start-button,
 .voice-recording-dialog .voice-stop {
-  color: #fff8e6;
-  background: #315b42;
-  border-color: #315b42;
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
   padding: 0.7rem 1.4rem;
 }
 .voice-recording-dialog .record-start-button > span {
   background: #ffffff15;
 }
 .voice-recording-dialog .recording-stage-bottom {
-  color: #819077;
+  color: #777d90;
   justify-content: center;
   padding-top: 1rem;
 }
 .recording-guide-toggle {
   border: 0;
   background: transparent;
-  color: #5f7854;
+  color: #545d78;
   text-decoration: underline;
   font-size: 0.78rem;
   padding: 0.6rem;
@@ -764,29 +764,29 @@
 .voice-recording-dialog .recording-script-panel {
   padding: 1rem;
   background: #ffffff60;
-  border: 1px solid #d8dfce;
+  border: 1px solid #ced2df;
   border-radius: 1rem;
 }
 .voice-recording-dialog .recording-save-area {
-  background: #fffdf5;
-  color: #29422e;
+  background: var(--surface);
+  color: #292f42;
   padding: 1.25rem;
-  border: 1px solid #d9dfcf;
+  border: 1px solid #cfd3df;
   border-radius: 1rem;
 }
 .voice-recording-dialog .my-voice-review {
-  background: #fffdf5;
-  color: #29422e;
-  border: 1px solid #d9dfcf;
+  background: var(--surface);
+  color: #292f42;
+  border: 1px solid #cfd3df;
   border-radius: 1.2rem;
   padding: clamp(1rem, 3vw, 2rem);
 }
 .voice-recording-dialog .voice-upload-field {
-  color: #446542;
-  border-color: #9eb48f;
+  color: #424b65;
+  border-color: #8f98b4;
 }
 .voice-recording-dialog .voice-upload-field input {
-  color: #446542;
+  color: #424b65;
 }
 @media (prefers-reduced-motion: reduce) {
   .voice-recording-dialog .voice-orbit-art span {
@@ -1109,22 +1109,22 @@
   button:is(.record-start-button, .voice-stop) {
   min-height: 52px;
   min-width: min(220px, 100%);
-  color: #fff8e6;
-  background: #315b42;
-  border-color: #315b42;
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
   opacity: 1;
 }
 .voice-recording-dialog
   .voice-listening-stage
   button:is(.record-start-button, .voice-stop):hover:not(:disabled) {
-  color: #fff8e6;
-  background: #244a34;
-  border-color: #244a34;
+  color: #fff;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 .voice-recording-dialog
   .voice-listening-stage
   button:is(.record-start-button, .voice-stop):focus-visible {
-  outline: 3px solid #8caa70;
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 .voice-recording-dialog
@@ -1199,8 +1199,8 @@
   padding: clamp(1.2rem, 3vw, 2rem);
   display: grid;
   gap: 1rem;
-  background: #fffdf4cc;
-  border: 1px solid #d8dfcd;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 1.3rem;
 }
 .recording-review-icon {
@@ -1209,20 +1209,20 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #e2ead8;
-  color: #456a48;
+  background: var(--tint);
+  color: var(--accent);
 }
 .recording-review-screen h3 {
   margin: 0;
   font-size: clamp(1.2rem, 3vw, 1.65rem);
   font-weight: 550;
-  color: #2a4d36;
+  color: var(--ink);
   line-height: 1.4;
 }
 .recording-review-screen > p {
   margin: 0;
   font-size: 0.85rem;
-  color: #76836b;
+  color: var(--muted);
   line-height: 1.7;
 }
 .recording-review-screen .voice-reference-player {
@@ -1254,7 +1254,7 @@
   gap: 1rem;
 }
 .recording-review-screen small {
-  color: #7c8873;
+  color: var(--muted);
   font-size: 0.72rem;
   line-height: 1.6;
 }
@@ -1351,10 +1351,10 @@
   gap: 0.75rem;
   text-align: center;
   padding: 2rem 1rem;
-  border: 1px dashed #b8c8ad;
+  border: 1px dashed #adb4c8;
   border-radius: 1rem;
-  background: #f6f7ed;
-  color: #526c49;
+  background: var(--surface-soft);
+  color: #49526c;
 }
 .my-voice-empty h3,
 .my-voice-empty p {

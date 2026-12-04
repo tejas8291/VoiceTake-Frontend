@@ -1,0 +1,17 @@
+:root {
+  --ink: #172747;
+  --page: #fafaf6;
+  --surface: #fff;
+  --muted: #626e85;
+  --border: #dce2ed;
+  --accent: #4263df;
+  --accent-hover: #304cb8;
+  --tint: #edf1fc;
+  --surface-soft: #f5f7fc;
+  --radius-card: 18px;
+  --danger: #873c30;
+  --danger-tint: #fff1f1;
+  --shadow-card: 0 8px 30px #17274706;
+  color: var(--ink);
+  background: var(--page);
+}

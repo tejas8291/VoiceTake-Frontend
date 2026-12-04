@@ -3,6 +3,8 @@ import { AudioLines, Check, Pause, Play, Search } from 'lucide-react'
 import { api } from '../../../shared/api/client'
 import { languageNames } from '../../../shared/lib/language'
 import { voiceName } from '../../../shared/lib/voiceName'
+import { voiceDescription } from '../voiceDescription'
+import '../voices.css'
 import type { Language, LanguageChoice, StudioStatus, Voice, VoiceCatalog } from '../../../shared/types/voiceTake'
 
 type Props = {
@@ -179,8 +181,8 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
       </div>}
       <div hidden={compact && !expanded}>
       {comparison.every(Boolean) && (
-        <section className="voice-comparison" aria-label="Hindi male A/B comparison">
-          <h4>Hindi male voice comparison</h4>
+        <details className="voice-comparison">
+          <summary>Compare Hindi male voices</summary>
           <p>Both read the same paragraph in Hindi.</p>
           {comparison.map((voice, index) => voice && (
             <div className="voice-comparison-row" key={voice.id}>
@@ -198,7 +200,7 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
             </div>
           ))}
           {resolvedLanguage === 'en' && <p>Choose Hindi or Hinglish to select either voice.</p>}
-        </section>
+        </details>
       )}
       <div className="voice-settings">
         <label>Script language
@@ -265,10 +267,8 @@ export function VoicePicker({ status, language, resolvedLanguage, hasScript, onL
         {visibleVoices.map(voice => {
           const isSelected = choice?.id === voice.id
           const supported = !voice.languages || voice.languages.includes(resolvedLanguage)
-          const suggested = Boolean(voice.languages?.includes(resolvedLanguage)) && resolvedLanguage === 'hi'
           const isPreviewing = previewId === voice.id
-          const description = [voice.age, voice.sound,
-            suggested ? 'Kokoro neural voice' : supported ? '' : 'Choose Hindi or Hinglish'].filter(Boolean).join(' · ')
+          const description = voiceDescription(voice, engine, resolvedLanguage)
           const labelId = `voice-name-${voice.id}`
           const descriptionId = `voice-details-${voice.id}`
           return (

@@ -18,10 +18,10 @@ export function VoicePreviewComparison({
   onApprove: () => void
 }) {
   const [language, setLanguage] = useState<Language>(
-    profile.preview?.language ?? profile.language
+    profile.preview?.language ?? profile.language,
   )
   const [text, setText] = useState(
-    profile.preview?.text ?? previewTexts[profile.language]
+    profile.preview?.text ?? previewTexts[profile.language],
   )
   const [reviewAgain, setReviewAgain] = useState(false)
   const [heard, setHeard] = useState(false)
@@ -37,7 +37,7 @@ export function VoicePreviewComparison({
     setHeard(false)
   }, [profile.preview?.id, profile.state])
   const hasPreview = Boolean(
-    profile.preview && ['previewed', 'ready'].includes(profile.state)
+    profile.preview && ['previewed', 'ready'].includes(profile.state),
   )
   const base = `/api/local-voices/${profile.id}/files/`
   return (
@@ -95,7 +95,13 @@ export function VoicePreviewComparison({
         </button>
       )}
       {(profile.state !== 'ready' || reviewAgain) && (
-        <>
+        <details
+          className="voice-preview-editor"
+          open={!hasPreview || reviewAgain}
+        >
+          <summary>
+            {hasPreview ? 'Try another sentence' : 'Create your voice preview'}
+          </summary>
           {profile.state === 'ready' && (
             <p>
               Generating a new preview pauses this voice’s availability until
@@ -141,17 +147,17 @@ export function VoicePreviewComparison({
               ? 'Generate another preview'
               : 'Generate voice preview'}
           </button>
-          {hasPreview && profile.preview && (
-            <button
-              type="button"
-              className="primary"
-              disabled={disabled || !heard || !configured}
-              onClick={onApprove}
-            >
-              <Check size={16} /> Sounds like me — use in Studio
-            </button>
-          )}
-        </>
+        </details>
+      )}
+      {hasPreview && profile.preview && (profile.state !== 'ready' || reviewAgain) && (
+        <button
+          type="button"
+          className="primary"
+          disabled={disabled || !heard || !configured}
+          onClick={onApprove}
+        >
+          <Check size={16} /> Sounds like me — use in Studio
+        </button>
       )}
       {hasPreview && !heard && profile.state !== 'ready' && (
         <p className="voice-privacy-note">

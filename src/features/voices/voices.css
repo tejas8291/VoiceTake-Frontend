@@ -1,0 +1,75 @@
+.voice-library {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.voice-library .voice-picker {
+  max-width: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+.voice-library .section-title {
+  margin-bottom: 16px;
+}
+.voice-library .section-title .icon-tile {
+  display: none;
+}
+.voice-comparison > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: list-item;
+  padding-block: 10px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--accent-hover);
+}
+.voice-comparison {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 14px;
+}
+.voice-gallery .voice-art {
+  background: linear-gradient(130deg, #dce6ff, #a9bdf0);
+  color: #304cb8;
+  border-radius: 0;
+}
+.voice-gallery .voice-art[data-tone='amber'] {
+  background: linear-gradient(130deg, #445eae, #172747);
+  color: #dce6ff;
+}
+.voice-gallery .voice-art[data-tone='slate'] {
+  background: linear-gradient(130deg, #e6eaf4, #c1cce5);
+  color: #3d568b;
+}
+.voice-gallery .voice-card {
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.voice-gallery .voice-card.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #4263df14;
+}
+.voice-gallery .voice-art {
+  height: 132px;
+}
+.voice-gallery .voice-option {
+  padding: 16px;
+  min-height: 90px;
+}
+.voice-gallery .voice-text strong {
+  color: var(--ink);
+  line-height: 1.6;
+}
+.voice-settings {
+  padding-block: 12px;
+}
+.voice-settings select {
+  min-height: 44px;
+}
+.voice-library .local-voice-studio {
+  max-width: none;
+  padding: 0;
+}
