@@ -48,7 +48,7 @@ The frontend and backend are **separate repositories and processes**. Install No
 
 ### 1. Start the backend
 
-Follow the companion [backend setup instructions](https://github.com/tejas8291/VoiceTake-Backend#run-locally), install the optional Kokoro assets for neural voices, and start FastAPI on **127.0.0.1:8000**. The separate My Voice setup is optional.
+Follow the companion [backend setup instructions](https://github.com/tejas8291/VoiceTake-Backend), install the optional Kokoro assets for neural voices, and start FastAPI on **127.0.0.1:8000**. The separate My Voice setup is optional.
 
 ### 2. Start this frontend in another terminal
 
