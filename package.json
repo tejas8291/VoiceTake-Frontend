@@ -16,7 +16,8 @@
     "test:voice-preview": "node scripts/test-voice-preview.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
     "test:home": "node scripts/test-home-carousel.mjs",
-    "test:voices": "node scripts/test-voice-description.mjs"
+    "test:voices": "node scripts/test-voice-description.mjs",
+    "test:projects": "node scripts/test-project-save-conflicts.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
