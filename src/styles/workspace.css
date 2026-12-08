@@ -1,0 +1,134 @@
+/* Shared workspace surfaces. Feature layouts remain beside their feature. */
+button {
+  color: var(--ink);
+  border-radius: 12px;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+button:hover:not(:disabled) {
+  border-color: #aabbe9;
+  background: var(--tint);
+}
+button.primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px #4263df16;
+}
+button.primary:hover:not(:disabled) {
+  color: #fff;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+button:disabled {
+  opacity: 0.6;
+}
+input:not([type='checkbox']),
+select,
+textarea {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--ink);
+  border-radius: 10px;
+  max-width: 100%;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+.panel,
+.voice-picker {
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.workspace-banner {
+  min-height: 114px;
+  background: linear-gradient(115deg, #edf2ff, #f6f7fc);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 24px 28px;
+  border-radius: 20px;
+}
+.workspace-banner:after {
+  border-color: #4263df20;
+  bottom: -150px;
+}
+.workspace-banner h1 {
+  color: var(--ink);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.4;
+}
+.workspace-banner p {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.workspace-eyebrow {
+  color: var(--accent);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+}
+.workspace-banner .engine {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+}
+.workspace-banner .rename-project {
+  color: var(--accent);
+  border-color: var(--border);
+  background: var(--surface);
+}
+.workspace-banner .project-heading input {
+  color: var(--ink);
+}
+.workspace-banner .primary,
+.workspace-banner button.primary:hover:not(:disabled),
+.workspace-banner button.primary:active:not(:disabled) {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.workspace-banner button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.workspace-banner :is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+.library-tabs button[aria-selected='true'] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.notice {
+  border-radius: 14px;
+}
+.voice-card.is-selected {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+@media (max-width: 600px) {
+  .workspace-banner {
+    padding: 20px;
+    min-height: 0;
+  }
+  .workspace-banner h1 {
+    font-size: 1.7rem;
+  }
+  .workspace-banner .primary {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+
+.notice.error { background: var(--danger-tint); border: 1px solid #f0cccc; color: var(--danger); }
+.notice.error p { color: var(--danger); }

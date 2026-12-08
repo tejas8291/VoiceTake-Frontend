@@ -1,5 +1,8 @@
-import { ArrowRight, Captions, Mic2, RotateCcw } from 'lucide-react'
+import { ArrowRight, Check, Mic2 } from 'lucide-react'
 import type { Navigate } from '../shared/types/navigation'
+import { HomeSoundArtwork } from './components/HomeSoundArtwork'
+import { HomeUseCaseCarousel } from './components/HomeUseCaseCarousel'
+import './homePage.css'
 
 export function HomePage({
   navigate,
@@ -10,142 +13,104 @@ export function HomePage({
 }) {
   return (
     <>
-      <section
-        className="home-voice-hero home-creative-hero"
-        aria-labelledby="page-title"
-      >
-        <svg
-          className="home-ambient-waves"
-          viewBox="0 0 1000 400"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <g className="home-wave-mint">
-            {Array.from({ length: 9 }, (_, i) => (
-              <path
-                key={i}
-                d={`M-40 235 C120 ${270 - i * 7} 190 ${90 + i * 9} 350 ${180 + i * 3} S570 ${340 - i * 9} 730 ${220 - i * 2} S920 ${150 + i * 6} 1040 230`}
-              />
-            ))}
-          </g>
-          <g className="home-wave-gold">
-            {Array.from({ length: 9 }, (_, i) => (
-              <path
-                key={i}
-                d={`M-40 235 C140 ${330 - i * 9} 280 ${310 - i * 5} 440 ${205 + i * 2} S660 ${95 + i * 9} 790 ${190 + i * 3} S960 ${300 - i * 7} 1040 230`}
-              />
-            ))}
-          </g>
-          <g className="home-wave-fine">
-            <path d="M-40 235 C110 180 210 290 360 235 S570 145 730 225 S920 260 1040 230" />
-          </g>
-        </svg>
-        <div className="home-hero-inner">
-          <div className="home-hero-copy">
-            <span className="home-eyebrow">A studio for your next story</span>
-            <h1 id="page-title" tabIndex={-1}>
-              Har kahani ke liye ek awaaz.
-            </h1>
-            <p>
-              Give every line its moment. Write your script, find your narrator,
-              and shape the way your story sounds.
-            </p>
-            <div className="home-hero-actions">
-              <a
-                className="home-hero-cta"
-                href="/studio"
-                onClick={(event) => navigate('/studio', event)}
-              >
-                Create a voiceover <ArrowRight size={17} aria-hidden="true" />
-              </a>
-              <a
-                className="home-hero-link"
-                href="/voices"
-                onClick={(event) => navigate('/voices', event)}
-              >
-                Explore voices
-              </a>
-            </div>
-          </div>
-          <div className="home-creative-art" aria-hidden="true">
-            <span className="home-orbit home-orbit-one" />
-            <span className="home-orbit home-orbit-two" />
-            <Mic2 className="home-feature-microphone" strokeWidth={1} />
-            <span className="home-story-note">
-              A little suspense.
-              <br />A little wonder.
-            </span>
-            <span className="home-art-caption">
-              Made for the stories only you can tell.
-            </span>
-          </div>
-        </div>
-      </section>
-      <section className="home-record-voice" aria-label="Record your own voice">
-        <div>
-          <h2>Your voice belongs in your stories.</h2>
+      <section className="home-blue-hero" aria-labelledby="page-title">
+        <div className="home-blue-copy">
+          <span className="home-kicker">
+            <span className="home-kicker-dot" /> A LITTLE MORE HUMAN
+          </span>
+          <h1 id="page-title" tabIndex={-1}>
+            Your words.
+            <br />A voice of
+            <br />
+            <em>their own.</em>
+          </h1>
           <p>
-            Record a clean sample, compare a generated preview, and save your
-            own narrator.
+            Turn your script into narration.
+            <br />
+            Shape the delivery. Tell it your way.
           </p>
+          <div className="home-blue-actions">
+            <a
+              className="home-primary-link"
+              href="/studio"
+              onClick={(event) => navigate('/studio', event)}
+            >
+              Create a voiceover <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <button
+              className="home-text-button"
+              type="button"
+              onClick={onRecordVoice}
+            >
+              Record my voice <ArrowRight size={15} aria-hidden="true" />
+            </button>
+          </div>
+          <span className="home-blue-note">
+            From the first line to the final take.
+          </span>
+        </div>
+        <HomeSoundArtwork />
+      </section>
+      <section
+        className="home-personal-voice home-section"
+        aria-labelledby="home-personal-voice-title"
+      >
+        <div className="home-personal-icon" aria-hidden="true">
+          <Mic2 size={38} strokeWidth={1.4} />
+        </div>
+        <div>
+          <span className="home-kicker">SOMETHING ONLY YOU CAN BRING</span>
+          <h2 id="home-personal-voice-title">
+            Your voice belongs in your stories.
+          </h2>
+          <p>
+            Record a clean sample, listen to a generated preview and decide if
+            it sounds like you.
+          </p>
+          <span className="home-personal-note">
+            <Check size={14} aria-hidden="true" /> Review before saving your
+            narrator.
+          </span>
         </div>
         <button type="button" className="primary" onClick={onRecordVoice}>
-          <Mic2 size={17} aria-hidden="true" /> Record your voice
+          Record your voice <ArrowRight size={17} aria-hidden="true" />
         </button>
       </section>
-      <section className="landing-features" aria-labelledby="features-title">
-        <h2 id="features-title">Your story, from the first line.</h2>
-        <div className="feature-grid">
-          <section>
-            <Mic2 aria-hidden="true" />
-            <h2>Find your narrator</h2>
-            <p>
-              Compare available voices and choose the one that fits your story.
-            </p>
-          </section>
-          <section>
-            <RotateCcw aria-hidden="true" />
-            <h2>Retake one line</h2>
-            <p>
-              Fix a word or change a delivery while keeping the rest of your
-              audio in place.
-            </p>
-          </section>
-          <section>
-            <Captions aria-hidden="true" />
-            <h2>Ready for your edit</h2>
-            <p>
-              Download WAV or MP3 narration, with SRT captions timed to your
-              audio.
-            </p>
-          </section>
-        </div>
-      </section>
-      <section className="landing-workflow" aria-labelledby="workflow-title">
-        <div>
-          <h2 id="workflow-title">From script to voiceover</h2>
-          <p>
-            Keep your story in focus, from the first draft to the final take.
-          </p>
+      <HomeUseCaseCarousel />
+      <section
+        className="home-workflow home-section"
+        aria-labelledby="home-workflow-title"
+      >
+        <div className="home-section-heading">
+          <div>
+            <span className="home-kicker">LESS FRICTION. MORE CREATING.</span>
+            <h2 id="home-workflow-title">A clear path from script to sound.</h2>
+          </div>
+          <a href="/help" onClick={(event) => navigate('/help', event)}>
+            See how it works <ArrowRight size={16} aria-hidden="true" />
+          </a>
         </div>
         <ol>
-          <li>
-            <strong>Paste your script</strong>
-            <span>Choose a language and set the delivery for each line.</span>
-          </li>
-          <li>
-            <strong>Choose and preview a voice</strong>
-            <span>
-              Listen to available narrators before generating your take.
-            </span>
-          </li>
-          <li>
-            <strong>Export your take</strong>
-            <span>
-              Download the narration and timed captions for your video.
-            </span>
-          </li>
+          {[
+            [
+              'Write your story',
+              'Paste a script, split it into lines and assign your speakers.',
+            ],
+            [
+              'Find the right delivery',
+              'Preview a voice, adjust pauses and retake only what needs work.',
+            ],
+            [
+              'Take it to your next edit',
+              'Download WAV or MP3 audio and captions timed to your narration.',
+            ],
+          ].map(([title, copy], index) => (
+            <li key={title}>
+              <span className="home-step-number">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </li>
+          ))}
         </ol>
       </section>
     </>

@@ -1,3 +1,4 @@
+import { RecordingSoundArtwork } from './RecordingSoundArtwork'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -139,14 +140,7 @@ export function VoiceSampleRecorder({
                 </span>
                 <span>01 / 03</span>
               </div>
-              <div className="voice-orbit-art" aria-hidden="true">
-                <span className="voice-orbit-ring ring-one" />
-                <span className="voice-orbit-ring ring-two" />
-                <span className="voice-orbit-ring ring-three" />
-                <span className="voice-mic-orb">
-                  <Mic2 size={48} strokeWidth={1.4} />
-                </span>
-              </div>
+              <RecordingSoundArtwork />
               <strong className="recording-stage-title" role="status">
                 {recording.recording
                   ? 'We’re listening.'

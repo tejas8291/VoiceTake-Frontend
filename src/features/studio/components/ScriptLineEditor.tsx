@@ -8,6 +8,7 @@ import { characterCount, scriptLimits, speakerOptions } from '../scriptSegments'
 import { setDelivery, speedOptions } from '../narrationSettings'
 import { LineTakeHistory } from './LineTakeHistory'
 import { PauseField } from '../../../shared/components/PauseField'
+import '../studio.css'
 
 type Props = {
   scene: Scene

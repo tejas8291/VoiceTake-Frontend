@@ -1,0 +1,159 @@
+/* Artwork is decorative; recording state and amplitude come from the existing hook. */
+.recording-sound-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 340px;
+  max-width: 100%;
+  height: 255px;
+  margin-inline: auto;
+}
+.recording-sound-glow {
+  position: absolute;
+  inset: 4% 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #a6bafa55, transparent 68%);
+  opacity: 0.65;
+  animation: recording-ambient-glow 6s ease-in-out infinite;
+}
+.recording-sound-microphone {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 190px;
+  height: 225px;
+  max-width: 68%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 16px #17274718);
+  transform: translateY(calc(var(--mic-level, 0) * -4px));
+  transition: transform 90ms linear;
+  user-select: none;
+}
+.recording-sound-contour {
+  position: absolute;
+  inset: 18% 8%;
+  border: 1px solid #4263df38;
+  border-radius: 50%;
+  transform: rotate(-18deg) scale(calc(1 + var(--mic-level, 0) * 0.22));
+  transition:
+    transform 90ms linear,
+    opacity 90ms linear;
+  opacity: calc(0.35 + var(--mic-level, 0) * 0.65);
+}
+.recording-sound-contour.contour-two {
+  inset: 10% 17%;
+  border-color: #7d9eec55;
+  transform: rotate(23deg) scale(calc(1 + var(--mic-level, 0) * 0.3));
+}
+.recording-sound-contour.contour-three {
+  inset: 3% 27%;
+  border-color: #9fb3e740;
+  transform: rotate(45deg) scale(calc(1 + var(--mic-level, 0) * 0.35));
+}
+.recording-sound-contour.contour-four {
+  inset: 28% 0;
+  border-color: #4263df28;
+  transform: rotate(-28deg) scale(calc(1 + var(--mic-level, 0) * 0.16));
+}
+.recording-sound-particles {
+  position: absolute;
+  inset: 0;
+}
+.recording-sound-particles i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: 25%;
+  left: 18%;
+  border-radius: 50%;
+  background: #809ae8;
+  opacity: 0.5;
+  animation: recording-particle-drift 5s ease-in-out infinite;
+}
+.recording-sound-particles i:nth-child(2) {
+  top: 63%;
+  left: 86%;
+  width: 4px;
+  height: 4px;
+  animation-delay: -2s;
+}
+.recording-sound-particles i:nth-child(3) {
+  top: 12%;
+  left: 72%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -3s;
+}
+.voice-listening-stage[data-recording='true'] .recording-sound-glow {
+  animation: none;
+  opacity: calc(0.4 + var(--mic-level, 0) * 0.6);
+  transform: scale(calc(1 + var(--mic-level, 0) * 0.18));
+  background: radial-gradient(ellipse, #809ef690, transparent 68%);
+}
+.voice-listening-stage[data-recording='true'] .recording-sound-particles i {
+  animation: none;
+  opacity: calc(0.2 + var(--mic-level, 0) * 0.8);
+}
+@keyframes recording-ambient-glow {
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes recording-particle-drift {
+  50% {
+    translate: 0 -6px;
+    opacity: 0.8;
+  }
+}
+@media (max-height: 800px) {
+  .recording-sound-art {
+    height: 205px;
+  }
+  .recording-sound-microphone {
+    height: 190px;
+    width: 165px;
+  }
+}
+@media (max-width: 640px) {
+  .recording-sound-art {
+    width: 280px;
+    height: 210px;
+  }
+  .recording-sound-microphone {
+    height: 190px;
+    width: 165px;
+  }
+}
+@media (max-width: 640px) and (max-height: 650px) {
+  .recording-sound-art {
+    height: 150px;
+  }
+  .recording-sound-microphone {
+    height: 140px;
+    width: 125px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recording-sound-glow,
+  .recording-sound-particles i {
+    animation: none;
+  }
+  .recording-sound-contour,
+  .recording-sound-microphone {
+    transition: none;
+    transform: none !important;
+  }
+  .recording-sound-contour.contour-two {
+    transform: rotate(23deg) !important;
+  }
+  .recording-sound-contour.contour-three {
+    transform: rotate(45deg) !important;
+  }
+  .recording-sound-contour.contour-four {
+    transform: rotate(-28deg) !important;
+  }
+  .voice-listening-stage[data-recording='true'] .recording-sound-glow {
+    transform: none;
+  }
+}

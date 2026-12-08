@@ -1,0 +1,218 @@
+/* Saved voices separate choosing a profile from reviewing its preview. */
+.saved-voice-page {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.saved-voice-page .my-voice-heading {
+  align-items: center;
+  gap: 14px;
+  margin-block: 24px 12px;
+}
+.saved-voice-page .my-voice-heading h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+  margin-block: 5px;
+}
+.saved-voice-page .my-voice-heading p {
+  font-size: 0.84rem;
+  line-height: 1.7;
+  max-width: 38rem;
+}
+.saved-voice-page .my-voice-heading > .icon-tile {
+  display: none;
+}
+.saved-voice-page .my-voice-new-recording {
+  margin-left: auto;
+  border-radius: 26px;
+  flex: none;
+}
+.saved-voice-page .local-engine-status {
+  font-size: 0.75rem;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 22px;
+  color: var(--muted);
+}
+.my-voice-saved-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.my-voice-saved-layout > .my-voice-profile-list {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin: 0;
+  align-content: start;
+}
+.my-voice-saved-layout > .my-voice-profile-list button {
+  display: grid;
+  gap: 7px;
+  justify-content: stretch;
+  align-items: start;
+  text-align: left;
+  padding: 17px;
+  border-radius: 12px;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid transparent;
+  min-width: 0;
+}
+.my-voice-saved-layout > .my-voice-profile-list button strong {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.my-voice-saved-layout > .my-voice-profile-list button span {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.my-voice-saved-layout > .my-voice-profile-list button[aria-pressed='true'] {
+  background: #edf2ff;
+  border-color: #c5d2f7;
+  color: var(--accent-hover);
+}
+.my-voice-saved-layout > .my-voice-review {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  min-width: 0;
+  margin: 0;
+}
+.my-voice-saved-layout .my-voice-profile-title {
+  margin-bottom: 10px;
+}
+.my-voice-profile-title h3 {
+  overflow-wrap: anywhere;
+}
+.saved-voice-state {
+  display: inline-flex;
+  padding: 4px 9px;
+  background: var(--tint);
+  color: var(--accent-hover);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  margin-top: 7px;
+}
+.saved-voice-details {
+  margin-block: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.saved-voice-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.saved-voice-details p {
+  font-size: 0.76rem;
+  line-height: 1.8;
+  max-width: 45rem;
+}
+.my-voice-review .voice-preview-comparison {
+  gap: 15px;
+}
+.voice-preview-comparison > h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0;
+}
+.voice-preview-comparison > p {
+  font-size: 0.82rem;
+  margin: 0;
+  line-height: 1.8;
+}
+.voice-ab-players > div {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  min-width: 0;
+}
+.voice-ab-players strong {
+  font-size: 0.8rem;
+}
+.voice-ab-players audio {
+  width: 100%;
+  height: 42px;
+  margin-top: 14px;
+}
+.voice-preview-editor {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.voice-preview-editor > summary {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--accent-hover);
+  min-height: 44px;
+  cursor: pointer;
+  line-height: 1.7;
+  padding-block: 10px;
+}
+.voice-preview-editor label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+}
+.voice-preview-editor textarea {
+  width: 100%;
+  line-height: 1.9;
+}
+.voice-preview-editor .voice-record-fields {
+  margin-top: 12px;
+}
+.voice-preview-editor > button {
+  margin-top: 0;
+}
+.my-voice-review > .primary,
+.voice-preview-comparison > button.primary {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 800px) {
+  .my-voice-saved-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .my-voice-saved-layout > .my-voice-profile-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .my-voice-saved-layout > .my-voice-review {
+    padding: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .saved-voice-page .my-voice-heading {
+    flex-wrap: wrap;
+  }
+  .saved-voice-page .my-voice-new-recording {
+    margin: 0;
+  }
+  .my-voice-saved-layout .voice-ab-players {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .my-voice-saved-layout > .my-voice-profile-list button {
+    padding: 12px;
+  }
+  .saved-voice-page .my-voice-heading h2 {
+    font-size: 1.4rem;
+  }
+  .my-voice-review .my-voice-profile-title {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}

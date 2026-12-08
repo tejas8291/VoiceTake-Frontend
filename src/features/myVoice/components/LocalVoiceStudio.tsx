@@ -6,6 +6,7 @@ import type { LocalVoiceLibrary, LocalVoiceProfile } from '../types'
 import { VoiceSampleRecorder } from './VoiceSampleRecorder'
 import { VoicePreviewComparison } from './VoicePreviewComparison'
 import '../myVoice.css'
+import '../savedVoices.css'
 
 export function LocalVoiceStudio({
   disabled,
@@ -82,7 +83,7 @@ export function LocalVoiceStudio({
   }
   return (
     <section
-      className={`local-voice-studio ${presentation === 'dialog' ? 'local-voice-dialog-content' : 'panel'}`}
+      className={`local-voice-studio ${presentation === 'dialog' ? 'local-voice-dialog-content' : 'saved-voice-page'}`}
       aria-label="Local voice profiles"
     >
       {presentation === 'page' && (
@@ -92,7 +93,7 @@ export function LocalVoiceStudio({
           </span>
           <div>
             <span className="my-voice-label">MY VOICE · EXPERIMENTAL</span>
-            <h2 id="local-voice-title">Your saved voices.</h2>
+            <h2 id="local-voice-title">Your saved voices</h2>
             <p>
               Listen, compare and choose a narrator. Add a new recording
               whenever you need one.
@@ -177,7 +178,13 @@ export function LocalVoiceStudio({
         </div>
       )}
       {library?.engine.enabled && (
-        <>
+        <div
+          className={
+            presentation === 'page' && profile && !adding
+              ? 'my-voice-saved-layout'
+              : undefined
+          }
+        >
           {library.profiles.length > 0 && !adding && (
             <div
               className="my-voice-profile-list"
@@ -246,11 +253,13 @@ export function LocalVoiceStudio({
               <div className="my-voice-profile-title">
                 <div>
                   <h3>{profile.name}</h3>
-                  <p>
-                    {profile.quality.duration.toFixed(1)}s recording ·{' '}
-                    {profile.quality.level_dbfs} dBFS ·{' '}
-                    {profile.quality.reference_seconds}s reference excerpt
-                  </p>
+                  <span className="saved-voice-state">
+                    {profile.state === 'ready'
+                      ? 'Ready for Studio'
+                      : profile.state === 'previewing'
+                        ? 'Generating preview'
+                        : 'Listen and review'}
+                  </span>
                 </div>
                 <button
                   type="button"
@@ -279,11 +288,19 @@ export function LocalVoiceStudio({
                   {warning}
                 </p>
               ))}
-              <p className="voice-privacy-note">
-                These checks measure volume, clipping and quiet sections. They
-                cannot identify every background sound or verify the speaker’s
-                identity.
-              </p>
+              <details className="saved-voice-details">
+                <summary>Recording details</summary>
+                <p>
+                  {profile.quality.duration.toFixed(1)}s recording ·{' '}
+                  {profile.quality.level_dbfs} dBFS ·{' '}
+                  {profile.quality.reference_seconds}s reference excerpt
+                </p>
+                <p>
+                  These checks measure volume, clipping and quiet sections. They
+                  cannot identify every background sound or verify the speaker’s
+                  identity.
+                </p>
+              </details>
               {profile.error && (
                 <p role="alert" className="voice-error">
                   {profile.error}
@@ -350,7 +367,7 @@ export function LocalVoiceStudio({
               )}
             </div>
           ) : null}
-        </>
+        </div>
       )}
     </section>
   )

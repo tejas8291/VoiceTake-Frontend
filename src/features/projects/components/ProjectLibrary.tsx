@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowRight, FileText, Plus } from 'lucide-react'
 import { languageNames } from '../../../shared/lib/language'
 import type { Project } from '../projectStorage'
+import '../projects.css'
 
 type Props = {
   projects: Project[]
@@ -49,7 +50,7 @@ export function ProjectLibrary({ projects, disabled, onOpen, onCreate }: Props) 
               <h2>{project.name}</h2>
               <p>{project.language === 'auto' ? 'Automatic language' : languageNames[project.language]} · {project.takeIds.length
                 ? `${project.takeIds.length} saved ${project.takeIds.length === 1 ? 'take' : 'takes'}` : '0 saved takes'}</p>
-              <small>{project.scenes.filter(scene => scene.text.trim()).length} script lines · Updated {dateFormat.format(new Date(project.updatedAt))}</small>
+              <small>{project.scenes.filter(scene => scene.text.trim()).length} {project.scenes.filter(scene => scene.text.trim()).length === 1 ? 'script line' : 'script lines'} · Updated {dateFormat.format(new Date(project.updatedAt))}</small>
             </div>
             <button aria-label={`Continue editing ${project.name}`} type="button" disabled={disabled} onClick={() => onOpen(project.id)}>
               Continue editing <ArrowRight size={16} aria-hidden="true" />

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { saveProjects } from '../projectStorage'
+import { createProjectWriter, ProjectSaveConflict } from '../projectStorage'
 import type { Projects } from '../projectStorage'
 
 const failureMessage = 'This browser could not save your latest changes. Keep this tab open and copy your script before leaving.'
@@ -7,16 +7,18 @@ const failureMessage = 'This browser could not save your latest changes. Keep th
 type Result = { projects: Projects; error: string }
 
 /** Only the exact project snapshot written successfully is reported as saved. */
-export function useDraftSave(projects: Projects, write: (value: Projects) => void = saveProjects) {
+export function useDraftSave(projects: Projects, write?: (value: Projects) => void) {
+  const [defaultWriter] = useState(() => createProjectWriter(projects))
+  const writer = write ?? defaultWriter
   const [result, setResult] = useState<Result>()
   const retry = useCallback(() => {
     try {
-      write(projects)
+      writer(projects)
       setResult({ projects, error: '' })
-    } catch {
-      setResult({ projects, error: failureMessage })
+    } catch (failure) {
+      setResult({ projects, error: failure instanceof ProjectSaveConflict ? failure.message : failureMessage })
     }
-  }, [projects, write])
+  }, [projects, writer])
 
   useEffect(() => { retry() }, [retry])
 
